@@ -1,0 +1,6 @@
+{
+  "name": "TPS Hair & Beauty Studio",
+  "description": "Transform Professional Salon · by L'Oréal Professionnel Paris · Est. 2021 in Bongaigaon, Assam. Explore treatments, real transformations, VIP offers, and book via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

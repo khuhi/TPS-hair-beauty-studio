@@ -1,0 +1,633 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>V2 — Home (Dark) | TPS Hair &amp; Beauty Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a5fdb1f9c8ee5d2b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-midnight': '#0C1A35',
+        'classic-navy': '#1B2E5C',
+        'luxury-gold': '#D4AF37',
+        'on-luxury-gold': '#0C1A35',
+        'champagne-gold': '#E5C478',
+        'on-champagne-gold': '#0C1A35',
+        'editorial-ivory': '#F9F6F0',
+        'warm-porcelain': '#F9F6F0',
+        'surface': '#F9F6F0',
+        'on-surface': '#1E1E1E',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E1E1E',
+        'charcoal-espresso': '#1E1E1E',
+        'muted-taupe': '#5A6270',
+        'champagne-gold-deep': '#7A5B10',
+        'blush-cream': '#F5F0E6',
+        'on-blush-cream': '#1E1E1E',
+        'hairline-border': '#E8E3D9',
+        'primary': '#0C1A35',
+        'on-primary': '#FFFFFF',
+        'status-open': '#1E6B3A',
+        'status-open-bg': '#EBF5EE',
+        'light-surface': '#F9F6F0',
+        'light-on-surface': '#1E1E1E',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1E1E1E',
+        'light-secondary-text': '#5A6270',
+        'light-hairline-border': '#E8E3D9',
+        'light-primary': '#0C1A35',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#D4AF37',
+        'light-on-accent': '#0C1A35',
+        'light-accent-deep': '#7A5B10',
+        'light-tint-surface': '#F5F0E6',
+        'light-on-tint-surface': '#1E1E1E',
+        'light-status-open': '#1E6B3A',
+        'light-status-open-bg': '#EBF5EE',
+        'dark-surface': '#0C1A35',
+        'dark-on-surface': '#F9F6F0',
+        'dark-surface-card': '#1B2E5C',
+        'dark-on-surface-card': '#F9F6F0',
+        'dark-secondary-text': '#E5C478',
+        'dark-hairline-border': '#36466B',
+        'dark-primary': '#D4AF37',
+        'dark-on-primary': '#0C1A35',
+        'dark-accent': '#E5C478',
+        'dark-on-accent': '#0C1A35',
+        'dark-accent-deep': '#E5C478',
+        'dark-tint-surface': '#14264B',
+        'dark-on-tint-surface': '#F9F6F0',
+        'dark-status-open': '#6EE7B7',
+        'dark-status-open-bg': '#103227',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,600;1,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-luxury-gold selection:text-royal-midnight">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-dark-surface flex flex-col justify-between relative">
+
+    <!-- 1. Cinematic Video Hero Header (V2 Seamless Floating Overlay) -->
+    <section aria-label="Featured studio showcase" class="relative w-full min-h-[440px] rounded-b-xl overflow-hidden bg-royal-midnight border-b border-luxury-gold/25 shadow-[0_16px_36px_-12px_rgba(0,0,0,0.5)] flex flex-col justify-between">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnfVO5YEvZAIW-p05COZVDo0duBKBhZQ1yZXskWwAyK7j4_ni48vF4zZ_g0kBawh0XN-xriLMcYnORRuFgzbC2dkK713S4oS2R-XkYmWA0nXc9nfL-layVRKrwmBZkx2ykYOhxnhXKfO3lDnE8MFcVbg5nMIK99hjhHyst1OwDbiudtNRul1NokEJe1EA03gHfb81dSF1O0dHNAglqPP1upYflpORrPRbdyjTFyA0y_NuPCop-_0Dgo30" alt="Glossy hair transformation showcase at TPS Hair and Beauty Studio" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="25e1d6703de349f9===../../images/hero_video_reel.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-royal-midnight/60 via-transparent to-royal-midnight/95" aria-hidden="true"></div>
+
+      <!-- Seamless Translucent Top Header Overlaid Directly Over Hero -->
+      <header class="relative z-20 px-page-margin pt-8 pb-3">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <!-- LEFT: Official Dark Mode Circular TPS Logo (40x40) + TPS Studio + Clickable Bongaigaon ▾ -->
+          <div class="flex items-center gap-2.5 min-w-0">
+            <svg viewBox="0 0 100 100" class="w-10 h-10 shrink-0 drop-shadow-sm" role="img" aria-label="Transform Professional Salon Official Dark Logo">
+              <defs>
+                <path id="tpsV2LogoTopDark" d="M 15,50 A 35,35 0 1,1 85,50"></path>
+              </defs>
+              <circle cx="50" cy="50" r="47" fill="#0C1A35" stroke="#D4AF37" stroke-width="3.5"></circle>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#D4AF37" stroke-width="0.9"></circle>
+              <text fill="#E5C478" font-family="Montserrat, sans-serif" font-size="6.1" font-weight="700" letter-spacing="0.85">
+                <textPath href="#tpsV2LogoTopDark" startOffset="50%" text-anchor="middle">TRANSFORM PROFESSIONAL SALON</textPath>
+              </text>
+              <text x="50" y="53" text-anchor="middle" fill="#F9F6F0" font-family="Playfair, Georgia, serif" font-style="italic" font-size="27" font-weight="700" letter-spacing="0.5">TPS</text>
+              <text x="50" y="64.5" text-anchor="middle" fill="#E5C478" font-family="Montserrat, sans-serif" font-size="6.3" font-weight="700" letter-spacing="0.9">L&#39;ORÉAL</text>
+              <rect x="20" y="67.5" width="60" height="8.5" rx="1.5" fill="#D4AF37"></rect>
+              <text x="50" y="73.6" text-anchor="middle" fill="#0C1A35" font-family="Montserrat, sans-serif" font-size="5.3" font-weight="700" letter-spacing="0.7">PROFESSIONNEL</text>
+              <text x="50" y="83" text-anchor="middle" fill="#E5C478" font-family="Montserrat, sans-serif" font-size="5.2" font-weight="600" letter-spacing="1.4">PARIS</text>
+            </svg>
+
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <p class="font-headline text-title-md font-semibold leading-tight text-editorial-ivory whitespace-nowrap" data-design-text-token="title-md">TPS Studio</p>
+              <button type="button" aria-label="Switch studio branch or view directions" class="inline-flex items-center gap-0.5 font-label text-label-sm tracking-wide text-champagne-gold leading-tight whitespace-nowrap hover:underline text-left">
+                <span data-design-text-token="label-sm">Bongaigaon ▾</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT: Unified 3-Button Frosted-Glass Capsule Pill (Bag [2] | Call | Account) -->
+          <div data-component-id="pill-v2-hero-dark" data-component-type="button" data-component-variant="icon" role="group" aria-label="Booking bag, call, and account" class="inline-flex items-center h-10 rounded-full bg-royal-midnight/40 backdrop-blur-md border border-luxury-gold/40 divide-x divide-luxury-gold/25 shadow-sm shrink-0">
+            <button type="button" aria-label="Open Booking Bag with 2 services" class="relative inline-flex items-center justify-center w-10 h-10 rounded-l-full text-editorial-ivory transition-colors duration-state-change hover:bg-royal-midnight/60 active:scale-95">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">shopping_bag</span>
+              <span class="absolute top-1 right-1 w-4 h-4 inline-flex items-center justify-center rounded-full bg-luxury-gold text-on-luxury-gold font-label text-[9px] font-semibold leading-none tabular-nums">2</span>
+            </button>
+            <button type="button" aria-label="Call or message TPS Studio on WhatsApp" class="inline-flex items-center justify-center w-10 h-10 text-editorial-ivory transition-colors duration-state-change hover:bg-royal-midnight/60 active:scale-95">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">call</span>
+            </button>
+            <button type="button" aria-label="Open Account and Preferences" class="inline-flex items-center justify-center w-10 h-10 rounded-r-full text-editorial-ivory transition-colors duration-state-change hover:bg-royal-midnight/60 active:scale-95">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">person</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Bottom Hero Content Overlay -->
+      <div class="relative z-10 px-page-margin pb-gutter-xl pt-10 flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-royal-midnight/65 backdrop-blur-md border border-luxury-gold/35 text-editorial-ivory font-label text-label-sm transition-opacity duration-state-change hover:opacity-90">
+            <span class="material-symbols-outlined text-[14px] text-luxury-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-sm">Watch Transformation</span>
+          </button>
+
+          <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-royal-midnight/65 backdrop-blur-md border border-luxury-gold/35 text-editorial-ivory">
+            <span class="text-luxury-gold text-[12px] leading-none" aria-hidden="true">★</span>
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4.8 (229+)</span>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-status-open-bg border border-dark-status-open/30 text-dark-status-open">
+            <span class="w-1.5 h-1.5 rounded-full bg-dark-status-open shrink-0" aria-hidden="true"></span>
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Open until 9 PM</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-start gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-display-lg-mobile text-editorial-ivory text-balance tabular-nums" data-design-text-token="display-lg-mobile">Flat 20% OFF</h1>
+            <p class="font-body text-body-md text-champagne-gold text-pretty" data-design-text-token="body-md">Seasonal Hair, Skin &amp; Bridal Offer</p>
+          </div>
+
+          <div class="w-full flex items-end justify-between gap-gutter-md">
+            <button data-component-id="button-luxury-gold" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-luxury-gold text-on-luxury-gold font-label text-label-lg shadow-[0_8px_20px_-6px_rgba(212,175,55,0.45)] transition-transform duration-state-change ease-state-change active:scale-95 hover:opacity-95">
+              <span data-design-text-token="label-lg">Claim Offer →</span>
+            </button>
+
+            <div class="flex flex-col items-end gap-gutter-sm pr-0.5">
+              <button id="hero-sound-btn" type="button" aria-label="Toggle transformation video sound" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-royal-midnight/70 backdrop-blur-md border border-luxury-gold/40 text-editorial-ivory transition-transform duration-state-change ease-state-change active:scale-95">
+                <span id="hero-sound-icon" class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">volume_off</span>
+              </button>
+
+              <div class="flex items-center gap-1.5" aria-label="Hero reel slides" role="tablist">
+                <span class="w-5 h-1.5 rounded-full bg-luxury-gold" aria-hidden="true"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-luxury-gold/40" aria-hidden="true"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-luxury-gold/40" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-xl pb-8 flex flex-col gap-section">
+
+      <!-- 2. Category Filter Pills -->
+      <section aria-label="Treatment categories" class="-mx-page-margin px-page-margin overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-gutter-sm w-max" role="group" aria-label="Filter treatments by category">
+          <button type="button" aria-pressed="true" class="cat-pill inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">All</button>
+          <button type="button" aria-pressed="false" class="cat-pill inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-dark-surface-card text-dark-on-surface border border-luxury-gold/20 font-label text-label-lg whitespace-nowrap hover:border-luxury-gold" data-design-text-token="label-lg">Hair Care</button>
+          <button type="button" aria-pressed="false" class="cat-pill inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-dark-surface-card text-dark-on-surface border border-luxury-gold/20 font-label text-label-lg whitespace-nowrap hover:border-luxury-gold" data-design-text-token="label-lg">Skin &amp; Facials</button>
+          <button type="button" aria-pressed="false" class="cat-pill inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-dark-surface-card text-dark-on-surface border border-luxury-gold/20 font-label text-label-lg whitespace-nowrap hover:border-luxury-gold" data-design-text-token="label-lg">Nails &amp; Bridal</button>
+        </div>
+      </section>
+
+      <!-- 3. Real Transformations (@tps.bongaigaon) 9:16 Reels Row with Wishlist Heart -->
+      <section aria-label="Real Transformations Reels" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Real Transformations</h2>
+          <a href="#reels" class="font-label text-label-sm text-champagne-gold whitespace-nowrap hover:underline" data-design-text-token="label-sm">@tps.bongaigaon →</a>
+        </div>
+
+        <div class="-mx-page-margin px-page-margin overflow-x-auto no-scrollbar">
+          <div class="flex items-stretch gap-gutter-md w-max pb-1">
+            <!-- Reel 1 -->
+            <article class="relative w-[132px] aspect-[9/16] rounded-lg overflow-hidden border border-luxury-gold/45 bg-classic-navy shrink-0 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-K3D_a4AhYF5lmcQ-czplr_jMPZrkRQ8_a8GUJKO3hzqkV74bIn-YsBS8VVuY9nw0ME9VG6VHmjNjaJ_eR93MMGlpegmRypz6pgcFMaKp_KX6LFMCfCd6Zr0lU3WLNeXPlRHWStCrqOgnNAjRM3Eiie83jYuUEZA9KG7BNXPXGLgc3TzikQ1onXsUR1hm_6Jyhh9mMjJMhDPjipPsxj3J6dr5apq6dcxA06Lann1-APmtpnMyfmvurz2C" alt="Nano Plastia Gloss transformation" class="w-full h-full object-cover object-center" data-stitch-original-src="60ce228495c8e5cb===../../images/reel_nano_plastia.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-royal-midnight/95 via-royal-midnight/60 to-royal-midnight/25" aria-hidden="true"></div>
+              <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                <button type="button" aria-label="Save Nano Plastia Gloss look" aria-pressed="false" class="wishlist-btn w-7 h-7 rounded-full bg-royal-midnight/65 backdrop-blur-md border border-editorial-ivory/30 flex items-center justify-center text-editorial-ivory active:scale-95">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">favorite_border</span>
+                </button>
+                <span class="w-7 h-7 rounded-full bg-royal-midnight/65 backdrop-blur-md border border-luxury-gold/40 flex items-center justify-center text-luxury-gold">
+                  <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+              </div>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-champagne-gold" data-design-text-token="label-sm">Hair</span>
+                <p class="font-title text-title-sm text-editorial-ivory leading-tight" data-design-text-token="title-sm">Nano Plastia Gloss</p>
+              </div>
+            </article>
+
+            <!-- Reel 2 -->
+            <article class="relative w-[132px] aspect-[9/16] rounded-lg overflow-hidden border border-luxury-gold/45 bg-classic-navy shrink-0 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkQF1PP37ANgFaPul_xSpkzKC6LK2xH7g_JbTOt0Mrc3p0EBo0v6W-bl4GjKxxXoZvmmzcs8mVy60AbLqcCKaTzZPEQ0jIGSKi96z_qh2l4-ad1lu8XSgoWf_Tw73rGmlSU8Cvl-gMDnrq57uoi3zcW0B7m767aixkZ3IaSUdNdLO2dutsHHXai3F0wUae-tKFV8NuFcWhw30zbE2GNq4XNPEp2SUAHlncdSbK5uqkAUU6cmYhGzdg3NXX" alt="Bridal Glow Look transformation" class="w-full h-full object-cover object-center" data-stitch-original-src="8439b25d52b427b6===../../images/reel_bridal_glow.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-royal-midnight/95 via-royal-midnight/60 to-royal-midnight/25" aria-hidden="true"></div>
+              <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                <button type="button" aria-label="Save Bridal Glow Look" aria-pressed="true" class="wishlist-btn w-7 h-7 rounded-full bg-royal-midnight/65 backdrop-blur-md border border-luxury-gold/40 flex items-center justify-center text-luxury-gold active:scale-95">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                </button>
+                <span class="w-7 h-7 rounded-full bg-royal-midnight/65 backdrop-blur-md border border-luxury-gold/40 flex items-center justify-center text-luxury-gold">
+                  <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+              </div>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-champagne-gold" data-design-text-token="label-sm">Makeup</span>
+                <p class="font-title text-title-sm text-editorial-ivory leading-tight" data-design-text-token="title-sm">Bridal Glow Look</p>
+              </div>
+            </article>
+
+            <!-- Reel 3 -->
+            <article class="relative w-[132px] aspect-[9/16] rounded-lg overflow-hidden border border-luxury-gold/45 bg-classic-navy shrink-0 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrByQS_JBTXINGlHjGUi5tiJLYuYKQUKj57M_4Gfxwp9cHhpCb2s_ka0Xg5m-gsCJhqrv7h3wv9uDFvz3FfAq0aNOyABFjW6VndnqzVo9Uu8ZAbRLoXD0vg0An0fI5tO1LLnB1ixyRYnzEqlV0cdrD7yvAuuZe9gCsbMW0HT3dVmYxisuUfNKbUJ-K5oSZC-4E-xOdm6k8Nm0q-C3s4rUeYASCBmTbzYDsPsy9I7umP6P9xE_3q96escGDa9UQ" alt="Glass Skin Hydra Facial transformation" class="w-full h-full object-cover object-center" data-stitch-original-src="d708d197e75fb9cb===../../images/reel_hydra_facial.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-royal-midnight/95 via-royal-midnight/60 to-royal-midnight/25" aria-hidden="true"></div>
+              <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                <button type="button" aria-label="Save Glass Skin Facial look" aria-pressed="false" class="wishlist-btn w-7 h-7 rounded-full bg-royal-midnight/65 backdrop-blur-md border border-editorial-ivory/30 flex items-center justify-center text-editorial-ivory active:scale-95">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">favorite_border</span>
+                </button>
+                <span class="w-7 h-7 rounded-full bg-royal-midnight/65 backdrop-blur-md border border-luxury-gold/40 flex items-center justify-center text-luxury-gold">
+                  <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+              </div>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-champagne-gold" data-design-text-token="label-sm">Skin</span>
+                <p class="font-title text-title-sm text-editorial-ivory leading-tight" data-design-text-token="title-sm">Glass Skin Facial</p>
+              </div>
+            </article>
+
+            <!-- Reel 4 -->
+            <article class="relative w-[132px] aspect-[9/16] rounded-lg overflow-hidden border border-luxury-gold/45 bg-classic-navy shrink-0 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqqLgNwHXclA7Kd5M4L0NORAfD5RgyaiMauBpzL36Ypkq64vFN4bwu6EYV0qnjAlAjiJXgjt0kZrU7HIwtjeJfAc3kKuIJ-TpXknWyNgRveAC9_e3ViDo7YvOOrfVk0NzW1MLlovSqQ0Zu_rOxCvXi9FcMDR3x4cpPgiTkSOBUDIL5_KLVAXmNgBpEMedtnMpIUnHq7L_wKWs0wTz1Tyxh2WNI3qG-L8Uobcgj_fwHdygZgLcPxVk" alt="Balayage Color Refresh transformation" class="w-full h-full object-cover object-center" data-stitch-original-src="f251e7616c719a11===../../images/reel_balayage.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-royal-midnight/95 via-royal-midnight/60 to-royal-midnight/25" aria-hidden="true"></div>
+              <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                <button type="button" aria-label="Save Balayage Refresh look" aria-pressed="false" class="wishlist-btn w-7 h-7 rounded-full bg-royal-midnight/65 backdrop-blur-md border border-editorial-ivory/30 flex items-center justify-center text-editorial-ivory active:scale-95">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">favorite_border</span>
+                </button>
+                <span class="w-7 h-7 rounded-full bg-royal-midnight/65 backdrop-blur-md border border-luxury-gold/40 flex items-center justify-center text-luxury-gold">
+                  <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+              </div>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-champagne-gold" data-design-text-token="label-sm">Hair</span>
+                <p class="font-title text-title-sm text-editorial-ivory leading-tight" data-design-text-token="title-sm">Balayage Refresh</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Uniform 4:3 Signature Services 2x2 Grid with Book Now + Compact Bag Button -->
+      <section aria-label="Signature Services" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Signature Services</h2>
+          <a href="../v2-services-dark/V2ServicesDark.html" class="font-label text-label-sm text-champagne-gold whitespace-nowrap hover:underline" data-design-text-token="label-sm">View all 14 →</a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <!-- Service 1 -->
+          <article class="rounded-lg bg-dark-surface-card border border-luxury-gold/20 overflow-hidden shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col">
+            <div class="w-full aspect-[4/3] overflow-hidden bg-royal-midnight">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCudT1LPaDhenWhctf9CLIi3iT0CMq9GkYQCRyNLHHR88GVfMHE9Yn_N5_2DfDdCcVPZv7W9xa7CW0vHBoXhXFCBa3PHc1BgHogcgquvjUXWK3ocza28Jwp3jAfbQztjHW2e72n8BUzHaHb29QVINrinHlDVr-KgJhnWK1o3WdklLGIGLoq8TiuZOrNuDsnHkm4iLBdLCQXnWa9AUEZ3eMGYyfEnJVb7932HW-gBggGStzsTdjmtqTAepZjws49bw" alt="Nano Plastia hair transformation" class="w-full h-full object-cover object-center scale-110" data-stitch-original-src="2dd6f0fa8f862b1f===../../images/service_nano_plastia.jpg">
+            </div>
+            <div class="p-3 flex flex-col justify-between gap-2 flex-1">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Nano Plastia</h3>
+                <p class="font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Hair Transformation</p>
+              </div>
+              <div class="flex items-center gap-1.5 pt-0.5">
+                <button type="button" class="flex-1 min-h-10 px-2.5 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm whitespace-nowrap transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+                <button type="button" aria-label="Add Nano Plastia to Bag" class="w-10 h-10 shrink-0 rounded-full bg-royal-midnight/75 border border-luxury-gold/35 text-editorial-ivory inline-flex items-center justify-center transition-colors hover:bg-luxury-gold hover:text-on-luxury-gold active:scale-95">
+                  <span class="material-symbols-outlined text-[17px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="rounded-lg bg-dark-surface-card border border-luxury-gold/20 overflow-hidden shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col">
+            <div class="w-full aspect-[4/3] overflow-hidden bg-royal-midnight">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmb-ql73wwOhzPY6BaaoDl9kQv203Q-pPjLjqjtpTpeEYQLEiZXkTq6b3ApSWQV-Pl_v7WSQYXhwnqKCicf6d3TIVk_oF2lhYMkJDeMLdPJjautiSrI02aLOrV85BhLES9iIN2H3afAm9uALkHln553Kd9uUAYEPZWoZbUTwHzo6KT3ZMa4mTiAVISBHBEDbR4xYPmqMkE-HeoFMOX9IzKE-W1LUTjRpGDNvis8kjLVvaPk8vvyi-0qcH0zjwnsA" alt="Hydra Facial skin glow treatment" class="w-full h-full object-cover object-center" data-stitch-original-src="98e0731db081c8b0===../../images/service_hydra_facial.jpg">
+            </div>
+            <div class="p-3 flex flex-col justify-between gap-2 flex-1">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Hydra Facial</h3>
+                <p class="font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Advance Skin Glow</p>
+              </div>
+              <div class="flex items-center gap-1.5 pt-0.5">
+                <button type="button" class="flex-1 min-h-10 px-2.5 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm whitespace-nowrap transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+                <button type="button" aria-label="Add Hydra Facial to Bag" class="w-10 h-10 shrink-0 rounded-full bg-royal-midnight/75 border border-luxury-gold/35 text-editorial-ivory inline-flex items-center justify-center transition-colors hover:bg-luxury-gold hover:text-on-luxury-gold active:scale-95">
+                  <span class="material-symbols-outlined text-[17px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="rounded-lg bg-dark-surface-card border border-luxury-gold/20 overflow-hidden shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col">
+            <div class="w-full aspect-[4/3] overflow-hidden bg-royal-midnight">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDa9xbzbWjcM1-ts7q06PcEULw14LyIlrj_6NroZx_dZvXMsBzfOy7Y3YUhB0fPNBcdg1QkmeSrf22VXqq6xKVqx9UdZqs6NgSXt9pjUHt2DWNmiyzsmzGLHRMA1IcwJrIlorqKI3fFzI7BXU_5Q88kmafSaaq_kTT6i26t9_genEe1ZhKvS0kF23BSOxJRGZ1WPbs61CqQ5KJ_6oqCDC843KoxWJG-F1CS73YPCndchsH9YrlhFFqBuabBnka0" alt="Keratin and Spa frizz control" class="w-full h-full object-cover object-center" data-stitch-original-src="6a6cb1f34da3982b===../../images/service_keratin_spa.jpg">
+            </div>
+            <div class="p-3 flex flex-col justify-between gap-2 flex-1">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Keratin &amp; Spa</h3>
+                <p class="font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Frizz Control</p>
+              </div>
+              <div class="flex items-center gap-1.5 pt-0.5">
+                <button type="button" class="flex-1 min-h-10 px-2.5 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm whitespace-nowrap transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+                <button type="button" aria-label="Add Keratin and Spa to Bag" class="w-10 h-10 shrink-0 rounded-full bg-royal-midnight/75 border border-luxury-gold/35 text-editorial-ivory inline-flex items-center justify-center transition-colors hover:bg-luxury-gold hover:text-on-luxury-gold active:scale-95">
+                  <span class="material-symbols-outlined text-[17px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="rounded-lg bg-dark-surface-card border border-luxury-gold/20 overflow-hidden shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col">
+            <div class="w-full aspect-[4/3] overflow-hidden bg-royal-midnight">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9JrLuBZH20K9YPuok5WsM35I9EgJqgKh7FmDwEhSRaZQhw13wcrgi6x9JNSJbjCwjripY2AIGysnbZWbeHWAu-9Fa0eK2yvmrsgDzOZq4sIoNXhTMecp-TfHcgJ_B9SYbhOZI-7P0tOU0Jt47cVXOnHLDmztcxOSRMJOyS8kAEkY4dJK4ql1zPPVLm0ia8YwJrFD7SBGSdqSljbeQm4KR4J_xr3T89_H7miUmSUzjaKJgJivLBLXnHvYtbwiK8g" alt="Bridal Makeup artistry" class="w-full h-full object-cover object-center" data-stitch-original-src="aea73a42267d3fe3===../../images/service_bridal_makeup.jpg">
+            </div>
+            <div class="p-3 flex flex-col justify-between gap-2 flex-1">
+              <div class="flex flex-col gap-0.5">
+                <h3 class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Bridal Makeup</h3>
+                <p class="font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Party &amp; Bridal</p>
+              </div>
+              <div class="flex items-center gap-1.5 pt-0.5">
+                <button type="button" class="flex-1 min-h-10 px-2.5 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm whitespace-nowrap transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+                <button type="button" aria-label="Add Bridal Makeup to Bag" class="w-10 h-10 shrink-0 rounded-full bg-royal-midnight/75 border border-luxury-gold/35 text-editorial-ivory inline-flex items-center justify-center transition-colors hover:bg-luxury-gold hover:text-on-luxury-gold active:scale-95">
+                  <span class="material-symbols-outlined text-[17px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">add_shopping_cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Brand Trust Strip (4 Mini Tiles) -->
+      <section aria-label="Studio credentials" class="grid grid-cols-2 gap-gutter-sm">
+        <div class="rounded-md bg-dark-surface-card border border-luxury-gold/20 p-3 flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-royal-midnight/70 border border-luxury-gold/25 flex items-center justify-center text-luxury-gold shrink-0">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">workspace_premium</span>
+          </span>
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">Est. 2021</p>
+            <p class="font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Trusted Studio</p>
+          </div>
+        </div>
+
+        <div class="rounded-md bg-dark-surface-card border border-luxury-gold/20 p-3 flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-royal-midnight/70 border border-luxury-gold/25 flex items-center justify-center text-luxury-gold shrink-0">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 300;" aria-hidden="true">star</span>
+          </span>
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-dark-on-surface tabular-nums" data-design-text-token="title-sm">4.8 ★ Google</p>
+            <p class="font-body text-body-sm text-champagne-gold tabular-nums" data-design-text-token="body-sm">229+ Reviews</p>
+          </div>
+        </div>
+
+        <div class="rounded-md bg-dark-surface-card border border-luxury-gold/20 p-3 flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-royal-midnight/70 border border-luxury-gold/25 flex items-center justify-center text-luxury-gold shrink-0">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">verified</span>
+          </span>
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">L’Oréal Partner</p>
+            <p class="font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Authentic Care</p>
+          </div>
+        </div>
+
+        <div class="rounded-md bg-dark-surface-card border border-luxury-gold/20 p-3 flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-royal-midnight/70 border border-luxury-gold/25 flex items-center justify-center text-luxury-gold shrink-0">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">storefront</span>
+          </span>
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">2 Branches</p>
+            <p class="font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Bongaigaon &amp; Goalpara</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Interactive Before / After Nano Plastia Drag-Slider Card -->
+      <section aria-label="Nano Plastia Before and After comparison" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Nano Plastia Results</h2>
+          <span class="font-label text-label-sm text-champagne-gold" data-design-text-token="label-sm">Drag to compare</span>
+        </div>
+
+        <div class="relative rounded-lg overflow-hidden border border-luxury-gold/30 bg-royal-midnight aspect-[4/3] shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)] select-none">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDx-BO2tmNCc6zNo-efVcwVrEOXPIqY4uiDW0KqrSKaU2xwgjkt5TBXFiMwcG4MvbekVozCWj0ngATZz-AR8AUyvSZBTWI1YfdAMfTV9dim1rcgHHl7KEV6MUfGen0NbI4RfgSyT0emqhSPZrx-zFwft7NXlrTjtR6S3fkgFIs7-kRxvQRmHRqzlefiJ9gXSNqZQj1QdGTbKiFD-42JVvxevglnfabMH8kPM7Zg0EooKkUvDicfxBmnE2riQmIvwQo" alt="After Nano Plastia mirror shine straight hair" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="e6385b3eae8a3aff===../../images/lookbook_straightening.jpg">
+          <div id="ba-before-layer-v2-dark" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMKKcz4_4UleLjV3WtXWZg5j1bavM3iM1RCxuFhGBsCDdN8qSD28gOWI2VJ14wYND-3eZJfWJ0L28OcINVD3HGdceve1tycMfdSJcCyc0QNydWLp5j0_0oNWKwsuNhLeGB4V4VYtNmvzGP2pR8U7XCpQMQI5B9FLBFrDEt62cAtqriQtGPEU3EAOygfuvjaZowwuvFc813I1SVZr9ei0-hAXtiAfUuNhd48jylQRKyjM_812E-bCY5HPnJD5U" alt="Before Nano Plastia frizzy unstyled hair" class="w-full h-full object-cover object-center" data-stitch-original-src="61f52c98144f94c1===../../images/before_frizzy_hair.jpg">
+          </div>
+
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-royal-midnight/80 backdrop-blur-md border border-luxury-gold/30 text-editorial-ivory font-label text-label-sm" data-design-text-token="label-sm">BEFORE</span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-luxury-gold text-on-luxury-gold font-label text-label-sm" data-design-text-token="label-sm">AFTER</span>
+
+          <div id="ba-divider-v2-dark" class="absolute top-0 bottom-0 w-0.5 bg-luxury-gold pointer-events-none" style="left: 50%;">
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-luxury-gold text-on-luxury-gold border-2 border-editorial-ivory shadow-md flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 400;" aria-hidden="true">compare_arrows</span>
+            </div>
+          </div>
+
+          <input id="ba-slider-v2-dark" type="range" min="10" max="90" value="50" aria-label="Slide to compare before and after Nano Plastia results" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20">
+        </div>
+      </section>
+
+      <!-- 7. Unisex Split Cards: For Her | For Him -->
+      <section aria-label="Unisex salon experiences" class="grid grid-cols-2 gap-gutter-md">
+        <article class="relative rounded-lg overflow-hidden aspect-[4/5] border border-luxury-gold/25 bg-classic-navy shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkQF1PP37ANgFaPul_xSpkzKC6LK2xH7g_JbTOt0Mrc3p0EBo0v6W-bl4GjKxxXoZvmmzcs8mVy60AbLqcCKaTzZPEQ0jIGSKi96z_qh2l4-ad1lu8XSgoWf_Tw73rGmlSU8Cvl-gMDnrq57uoi3zcW0B7m767aixkZ3IaSUdNdLO2dutsHHXai3F0wUae-tKFV8NuFcWhw30zbE2GNq4XNPEp2SUAHlncdSbK5uqkAUU6cmYhGzdg3NXX" alt="For Her hair, skin and bridal services" class="w-full h-full object-cover object-center" data-stitch-original-src="8439b25d52b427b6===../../images/reel_bridal_glow.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-royal-midnight/95 via-royal-midnight/55 to-transparent" aria-hidden="true"></div>
+          <div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-champagne-gold" data-design-text-token="label-sm">Hair · Skin · Bridal</span>
+            <h3 class="font-headline text-headline-md text-editorial-ivory" data-design-text-token="headline-md">For Her</h3>
+          </div>
+        </article>
+
+        <article class="relative rounded-lg overflow-hidden aspect-[4/5] border border-luxury-gold/25 bg-classic-navy shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXWk2tCbya6EyhQpbJscDFIMxku61oip2ZNsjN6NEo-aORYYfAVW7cSBKCeU1WSXbUz4ILMn0SUbxQ1MrGefEBPmkA0Ci2xaPMMU48cO1-NpstSM24nvB8mvsLySSrQTL18t9mkvxMAIzvH_FSqPnc8pl0NvM6dyVGw4fv0ofBM6DTsiXq9SzL0S3LOquGBjaTVzBFpCD6Tv9uX_JVLaoM_6rp9TCjhbJSr8GLALvzjbBqE44RWFZLAFi9_22cKhLmiw" alt="For Him precision cuts and spa" class="w-full h-full object-cover object-center" data-stitch-original-src="09d13997ec707dd1===../../images/highlight_mens_grooming.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-royal-midnight/95 via-royal-midnight/55 to-transparent" aria-hidden="true"></div>
+          <div class="absolute bottom-3 left-3 right-3 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-champagne-gold" data-design-text-token="label-sm">Cuts · Beard · Spa</span>
+            <h3 class="font-headline text-headline-md text-editorial-ivory" data-design-text-token="headline-md">For Him</h3>
+          </div>
+        </article>
+      </section>
+
+      <!-- 8. Verified Google Maps Studio Card -->
+      <section aria-label="Verified Google Maps Studio Location" class="rounded-lg bg-dark-surface-card border border-luxury-gold/25 p-gutter-lg shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)] flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Transform Professional Salon (TPS)</h2>
+            <p class="font-label text-label-sm text-champagne-gold" data-design-text-token="label-sm">Verified Google Studio · 4.8★ (229+)</p>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-luxury-gold shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <div class="flex items-start gap-2">
+            <span class="material-symbols-outlined text-[18px] text-luxury-gold mt-0.5 shrink-0" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">location_on</span>
+            <p class="font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Chapaguri Rd, Rolling Mill, Opp. Smart Bazaar, near Indian Oil Petrol Pump, Amguri, Bongaigaon 783380</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-dark-status-open shrink-0" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">schedule</span>
+            <p class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Daily 10 AM – 9 PM</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-champagne-gold shrink-0" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">accessible</span>
+            <p class="font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Wheelchair-accessible seating</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="min-h-[44px] px-3 py-2 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg flex items-center justify-center gap-1.5 transition-transform active:scale-95" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[17px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">directions</span>
+            <span>Directions</span>
+          </button>
+          <button type="button" class="min-h-[44px] px-3 py-2 rounded-full bg-royal-midnight text-luxury-gold border border-luxury-gold/50 font-label text-label-lg flex items-center justify-center gap-1.5 transition-transform active:scale-95" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[17px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">call</span>
+            <span>Call</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 9. Compact FAQ Accordion (4 Salon FAQs) -->
+      <section aria-label="Frequently Asked Questions" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-dark-on-surface pb-1" data-design-text-token="headline-md">Salon FAQs</h2>
+
+        <details class="group rounded-lg bg-dark-surface-card border border-luxury-gold/20 px-4 py-3" open>
+          <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">
+            <span>How do I claim the Flat 20% OFF offer?</span>
+            <span class="material-symbols-outlined text-[18px] text-luxury-gold transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="pt-2 font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Use code TPS20 when booking on WhatsApp or mention the seasonal offer at our Bongaigaon reception.</p>
+        </details>
+
+        <details class="group rounded-lg bg-dark-surface-card border border-luxury-gold/20 px-4 py-3">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">
+            <span>Is Nano Plastia safe &amp; formaldehyde-free?</span>
+            <span class="material-symbols-outlined text-[18px] text-luxury-gold transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="pt-2 font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Yes, our signature Nano Plastia uses organic amino-acid smoothing for mirror shine without harsh fumes.</p>
+        </details>
+
+        <details class="group rounded-lg bg-dark-surface-card border border-luxury-gold/20 px-4 py-3">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">
+            <span>Do you offer men’s grooming &amp; unisex care?</span>
+            <span class="material-symbols-outlined text-[18px] text-luxury-gold transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="pt-2 font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Yes, TPS is a full unisex L’Oréal studio offering precision cuts, beard styling, hair spa, and facials.</p>
+        </details>
+
+        <details class="group rounded-lg bg-dark-surface-card border border-luxury-gold/20 px-4 py-3">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-title text-title-sm text-dark-on-surface" data-design-text-token="title-sm">
+            <span>Are walk-ins welcome or should I book ahead?</span>
+            <span class="material-symbols-outlined text-[18px] text-luxury-gold transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+          </summary>
+          <p class="pt-2 font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">Walk-ins are welcome daily 10 AM – 9 PM; advance WhatsApp booking is recommended for weekends and bridal.</p>
+        </details>
+      </section>
+
+    </main>
+
+    <!-- 10. Sticky Floating Frosted-Glass Bottom Tab Bar (Dark Mode) -->
+    <div class="sticky bottom-0 z-30 px-page-margin pt-2 pb-2 bg-gradient-to-t from-dark-surface via-dark-surface/90 to-transparent">
+      <nav aria-label="Primary navigation">
+        <div role="tablist" aria-label="Primary app tabs" class="grid grid-cols-4 items-center px-2 py-1.5 rounded-full bg-royal-midnight/90 backdrop-blur-xl border border-luxury-gold/25 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.5)]">
+          <button role="tab" aria-selected="true" type="button" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-full text-luxury-gold font-label text-label-sm">
+            <span class="material-symbols-outlined text-[20px] text-luxury-gold" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 300;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm">Home</span>
+          </button>
+          <button role="tab" aria-selected="false" type="button" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-full text-champagne-gold/75 font-label text-label-sm hover:text-editorial-ivory">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">spa</span>
+            <span data-design-text-token="label-sm">Services</span>
+          </button>
+          <button role="tab" aria-selected="false" type="button" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-full text-champagne-gold/75 font-label text-label-sm hover:text-editorial-ivory">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">local_offer</span>
+            <span data-design-text-token="label-sm">Offers</span>
+          </button>
+          <button role="tab" aria-selected="false" type="button" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-full text-champagne-gold/75 font-label text-label-sm hover:text-editorial-ivory">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-sm">Book</span>
+          </button>
+        </div>
+
+        <div class="flex justify-center pt-2.5 pb-1" aria-hidden="true">
+          <div class="w-32 h-1 rounded-full bg-luxury-gold/30"></div>
+        </div>
+      </nav>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var slider = document.getElementById('ba-slider-v2-dark');
+      var beforeLayer = document.getElementById('ba-before-layer-v2-dark');
+      var divider = document.getElementById('ba-divider-v2-dark');
+      if (slider && beforeLayer && divider) {
+        slider.addEventListener('input', function () {
+          var val = slider.value;
+          beforeLayer.style.clipPath = 'inset(0 ' + (100 - val) + '% 0 0)';
+          divider.style.left = val + '%';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

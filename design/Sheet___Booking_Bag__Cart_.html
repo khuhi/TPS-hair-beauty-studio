@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sheet — Booking Bag (Cart) | TPS Hair &amp; Beauty Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a5fdb1f9c8ee5d2b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-midnight': '#0C1A35',
+        'classic-navy': '#1B2E5C',
+        'luxury-gold': '#D4AF37',
+        'on-luxury-gold': '#0C1A35',
+        'champagne-gold': '#E5C478',
+        'on-champagne-gold': '#0C1A35',
+        'editorial-ivory': '#F9F6F0',
+        'warm-porcelain': '#F9F6F0',
+        'surface': '#F9F6F0',
+        'on-surface': '#1E1E1E',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E1E1E',
+        'charcoal-espresso': '#1E1E1E',
+        'muted-taupe': '#5A6270',
+        'champagne-gold-deep': '#7A5B10',
+        'blush-cream': '#F5F0E6',
+        'on-blush-cream': '#1E1E1E',
+        'hairline-border': '#E8E3D9',
+        'primary': '#0C1A35',
+        'on-primary': '#FFFFFF',
+        'status-open': '#1E6B3A',
+        'status-open-bg': '#EBF5EE',
+        'light-surface': '#F9F6F0',
+        'light-on-surface': '#1E1E1E',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1E1E1E',
+        'light-secondary-text': '#5A6270',
+        'light-hairline-border': '#E8E3D9',
+        'light-primary': '#0C1A35',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#D4AF37',
+        'light-on-accent': '#0C1A35',
+        'light-accent-deep': '#7A5B10',
+        'light-tint-surface': '#F5F0E6',
+        'light-on-tint-surface': '#1E1E1E',
+        'light-status-open': '#1E6B3A',
+        'light-status-open-bg': '#EBF5EE',
+        'dark-surface': '#0C1A35',
+        'dark-on-surface': '#F9F6F0',
+        'dark-surface-card': '#1B2E5C',
+        'dark-on-surface-card': '#F9F6F0',
+        'dark-secondary-text': '#E5C478',
+        'dark-hairline-border': '#36466B',
+        'dark-primary': '#D4AF37',
+        'dark-on-primary': '#0C1A35',
+        'dark-accent': '#E5C478',
+        'dark-on-accent': '#0C1A35',
+        'dark-accent-deep': '#E5C478',
+        'dark-tint-surface': '#14264B',
+        'dark-on-tint-surface': '#F9F6F0',
+        'dark-status-open': '#6EE7B7',
+        'dark-status-open-bg': '#103227',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,600;1,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-tint-surface selection:text-light-primary">
+
+  <div class="min-h-[844px] w-full max-w-[390px] mx-auto relative flex flex-col justify-end overflow-hidden bg-royal-midnight">
+    <!-- Subtle Dimmed Studio Backdrop -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDx-BO2tmNCc6zNo-efVcwVrEOXPIqY4uiDW0KqrSKaU2xwgjkt5TBXFiMwcG4MvbekVozCWj0ngATZz-AR8AUyvSZBTWI1YfdAMfTV9dim1rcgHHl7KEV6MUfGen0NbI4RfgSyT0emqhSPZrx-zFwft7NXlrTjtR6S3fkgFIs7-kRxvQRmHRqzlefiJ9gXSNqZQj1QdGTbKiFD-42JVvxevglnfabMH8kPM7Zg0EooKkUvDicfxBmnE2riQmIvwQo" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-40" data-stitch-original-src="e6385b3eae8a3aff===../../images/lookbook_straightening.jpg">
+    <div class="absolute inset-0 bg-royal-midnight/75 backdrop-blur-sm" aria-hidden="true"></div>
+
+    <!-- iOS Slide-Up Bottom Sheet -->
+    <section role="dialog" aria-modal="true" aria-labelledby="sheetBagTitle" class="relative z-10 w-full bg-light-surface rounded-t-3xl border-t border-light-hairline-border shadow-[0_-16px_40px_rgba(12,26,53,0.32)] flex flex-col pt-3">
+      <!-- Drag Handle -->
+      <div class="w-full flex justify-center pb-3" aria-hidden="true">
+        <span class="w-10 h-1 rounded-full bg-light-hairline-border"></span>
+      </div>
+
+      <!-- Header -->
+      <header class="px-page-margin pb-4 flex items-center justify-between gap-3 border-b border-light-hairline-border">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-light-primary" style="font-variation-settings: &#39;wght&#39; 350;" aria-hidden="true">shopping_bag</span>
+          <h1 id="sheetBagTitle" class="font-headline text-title-md font-semibold text-light-on-surface tabular-nums" data-design-text-token="title-md">Your Booking Bag (2)</h1>
+        </div>
+
+        <button type="button" aria-label="Close booking bag" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-card border border-light-hairline-border text-light-on-surface hover:bg-light-tint-surface transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Bag Items & Summary -->
+      <div class="px-page-margin py-5 flex flex-col gap-3.5">
+        <div id="bagItemsList" class="flex flex-col gap-3">
+          <!-- Item 1 -->
+          <div class="bag-item flex items-center justify-between gap-3 p-3.5 rounded-lg bg-light-surface-card border border-light-hairline-border" data-minutes="180">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDx-BO2tmNCc6zNo-efVcwVrEOXPIqY4uiDW0KqrSKaU2xwgjkt5TBXFiMwcG4MvbekVozCWj0ngATZz-AR8AUyvSZBTWI1YfdAMfTV9dim1rcgHHl7KEV6MUfGen0NbI4RfgSyT0emqhSPZrx-zFwft7NXlrTjtR6S3fkgFIs7-kRxvQRmHRqzlefiJ9gXSNqZQj1QdGTbKiFD-42JVvxevglnfabMH8kPM7Zg0EooKkUvDicfxBmnE2riQmIvwQo" alt="Smoothening service" class="w-12 h-12 rounded-md object-cover shrink-0 border border-light-hairline-border" data-stitch-original-src="e6385b3eae8a3aff===../../images/lookbook_straightening.jpg">
+              <div class="min-w-0">
+                <p class="font-title text-title-sm text-light-on-surface leading-snug" data-design-text-token="title-sm">Smoothening</p>
+                <p class="font-body text-body-sm text-light-secondary-text tabular-nums" data-design-text-token="body-sm">Hair &amp; Texture · 180 min</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Remove Smoothening" class="remove-bag-item inline-flex items-center justify-center w-8 h-8 rounded-full text-light-secondary-text hover:bg-light-tint-surface hover:text-light-on-surface transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="bag-item flex items-center justify-between gap-3 p-3.5 rounded-lg bg-light-surface-card border border-light-hairline-border" data-minutes="150">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDa9xbzbWjcM1-ts7q06PcEULw14LyIlrj_6NroZx_dZvXMsBzfOy7Y3YUhB0fPNBcdg1QkmeSrf22VXqq6xKVqx9UdZqs6NgSXt9pjUHt2DWNmiyzsmzGLHRMA1IcwJrIlorqKI3fFzI7BXU_5Q88kmafSaaq_kTT6i26t9_genEe1ZhKvS0kF23BSOxJRGZ1WPbs61CqQ5KJ_6oqCDC843KoxWJG-F1CS73YPCndchsH9YrlhFFqBuabBnka0" alt="Keratin Treatment service" class="w-12 h-12 rounded-md object-cover shrink-0 border border-light-hairline-border" data-stitch-original-src="6a6cb1f34da3982b===../../images/service_keratin_spa.jpg">
+              <div class="min-w-0">
+                <p class="font-title text-title-sm text-light-on-surface leading-snug" data-design-text-token="title-sm">Keratin Treatment</p>
+                <p class="font-body text-body-sm text-light-secondary-text tabular-nums" data-design-text-token="body-sm">Hair Repair · 150 min</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Remove Keratin Treatment" class="remove-bag-item inline-flex items-center justify-center w-8 h-8 rounded-full text-light-secondary-text hover:bg-light-tint-surface hover:text-light-on-surface transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="p-4 rounded-lg bg-light-tint-surface border border-light-hairline-border flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Estimated Duration</span>
+            <span id="bagDuration" class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">~5h 30m</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-status-open-bg text-light-status-open font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              Flat 20% OFF (TPS20) Applied
+            </span>
+            <span class="font-label text-label-sm text-light-secondary-text" data-design-text-token="label-sm">Pay at studio</span>
+          </div>
+        </div>
+
+        <!-- Add Another Service Outline Link -->
+        <button type="button" class="w-full min-h-[44px] px-5 py-2.5 rounded-full border border-light-primary bg-light-surface-card text-light-primary font-label text-label-lg transition-colors hover:bg-light-tint-surface" data-design-text-token="label-lg">
+          + Add Another Service
+        </button>
+      </div>
+
+      <!-- Sticky Primary CTA -->
+      <div class="px-page-margin pt-3 pb-7 border-t border-light-hairline-border bg-light-surface-card">
+        <button type="button" class="w-full min-h-[48px] px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm inline-flex items-center justify-center gap-2 transition-transform duration-state-change active:scale-[0.98]">
+          <span data-design-text-token="label-lg">Proceed to Book</span>
+          <span class="material-symbols-outlined text-[18px] text-luxury-gold" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const titleEl = document.getElementById('sheetBagTitle');
+    const durationEl = document.getElementById('bagDuration');
+
+    function syncBagSummary() {
+      const items = document.querySelectorAll('.bag-item');
+      titleEl.textContent = `Your Booking Bag (${items.length})`;
+      let totalMins = 0;
+      items.forEach((el) => {
+        totalMins += Number(el.dataset.minutes || 0);
+      });
+      if (totalMins === 0) {
+        durationEl.textContent = '0m';
+      } else {
+        const hrs = Math.floor(totalMins / 60);
+        const mins = totalMins % 60;
+        durationEl.textContent = hrs > 0 ? `~${hrs}h ${mins}m` : `~${mins}m`;
+      }
+    }
+
+    document.querySelectorAll('.remove-bag-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.bag-item');
+        if (row) {
+          row.remove();
+          syncBagSummary();
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

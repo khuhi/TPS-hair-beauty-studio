@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>V2 — Services (Dark) | TPS Hair &amp; Beauty Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a5fdb1f9c8ee5d2b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-midnight': '#0C1A35',
+        'classic-navy': '#1B2E5C',
+        'luxury-gold': '#D4AF37',
+        'on-luxury-gold': '#0C1A35',
+        'champagne-gold': '#E5C478',
+        'on-champagne-gold': '#0C1A35',
+        'editorial-ivory': '#F9F6F0',
+        'warm-porcelain': '#F9F6F0',
+        'surface': '#F9F6F0',
+        'on-surface': '#1E1E1E',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E1E1E',
+        'charcoal-espresso': '#1E1E1E',
+        'muted-taupe': '#5A6270',
+        'champagne-gold-deep': '#7A5B10',
+        'blush-cream': '#F5F0E6',
+        'on-blush-cream': '#1E1E1E',
+        'hairline-border': '#E8E3D9',
+        'primary': '#0C1A35',
+        'on-primary': '#FFFFFF',
+        'status-open': '#1E6B3A',
+        'status-open-bg': '#EBF5EE',
+        'light-surface': '#F9F6F0',
+        'light-on-surface': '#1E1E1E',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1E1E1E',
+        'light-secondary-text': '#5A6270',
+        'light-hairline-border': '#E8E3D9',
+        'light-primary': '#0C1A35',
+        'light-on-primary': '#FFFFFF',
+        'light-accent': '#D4AF37',
+        'light-on-accent': '#0C1A35',
+        'light-accent-deep': '#7A5B10',
+        'light-tint-surface': '#F5F0E6',
+        'light-on-tint-surface': '#1E1E1E',
+        'light-status-open': '#1E6B3A',
+        'light-status-open-bg': '#EBF5EE',
+        'dark-surface': '#0C1A35',
+        'dark-on-surface': '#F9F6F0',
+        'dark-surface-card': '#1B2E5C',
+        'dark-on-surface-card': '#F9F6F0',
+        'dark-secondary-text': '#E5C478',
+        'dark-hairline-border': '#36466B',
+        'dark-primary': '#D4AF37',
+        'dark-on-primary': '#0C1A35',
+        'dark-accent': '#E5C478',
+        'dark-on-accent': '#0C1A35',
+        'dark-accent-deep': '#E5C478',
+        'dark-tint-surface': '#14264B',
+        'dark-on-tint-surface': '#F9F6F0',
+        'dark-status-open': '#6EE7B7',
+        'dark-status-open-bg': '#103227',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-luxury-gold selection:text-royal-midnight">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-dark-surface flex flex-col justify-between relative">
+
+    <!-- 1. Sticky Frosted-Glass Top Header (V2 Dark Mode) -->
+    <header class="sticky top-0 z-30 bg-dark-surface/85 backdrop-blur-xl border-b border-luxury-gold/20 px-page-margin pt-8 pb-3 flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-headline text-headline-md text-dark-on-surface leading-tight" data-design-text-token="headline-md">Services</h1>
+          <button type="button" aria-label="Switch studio branch or view directions" class="inline-flex items-center gap-0.5 font-label text-label-sm text-champagne-gold leading-tight whitespace-nowrap hover:underline text-left">
+            <span data-design-text-token="label-sm">Bongaigaon ▾</span>
+          </button>
+        </div>
+
+        <!-- Unified 3-Button Frosted-Glass Capsule Pill (Bag [2] | Call | Account) -->
+        <div data-component-id="pill-v2-services-dark" data-component-type="button" data-component-variant="icon" role="group" aria-label="Booking bag, call, and account" class="inline-flex items-center h-10 rounded-full bg-dark-surface-card/90 backdrop-blur-md border border-luxury-gold/35 divide-x divide-luxury-gold/25 shadow-[0_6px_18px_-4px_rgba(0,0,0,0.35)] shrink-0">
+          <button type="button" aria-label="Open Booking Bag with 2 services" class="relative inline-flex items-center justify-center w-10 h-10 rounded-l-full text-editorial-ivory transition-colors duration-state-change hover:bg-royal-midnight/50 active:scale-95">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">shopping_bag</span>
+            <span class="absolute top-1 right-1 w-4 h-4 inline-flex items-center justify-center rounded-full bg-luxury-gold text-on-luxury-gold font-label text-[9px] font-semibold leading-none tabular-nums">2</span>
+          </button>
+          <button type="button" aria-label="Call or message TPS Studio on WhatsApp" class="inline-flex items-center justify-center w-10 h-10 text-editorial-ivory transition-colors duration-state-change hover:bg-royal-midnight/50 active:scale-95">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">call</span>
+          </button>
+          <button type="button" aria-label="Open Account and Preferences" class="inline-flex items-center justify-center w-10 h-10 rounded-r-full text-editorial-ivory transition-colors duration-state-change hover:bg-royal-midnight/50 active:scale-95">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">person</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Row: Search Pill + Separate 44px Circular Filter Button with Gold Badge "2" -->
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1 min-w-0">
+          <span class="material-symbols-outlined text-[18px] text-champagne-gold absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">search</span>
+          <input id="service-search-v2-dark" type="search" placeholder="Search Keratin, Hydra Facial..." aria-label="Search salon services" class="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-full bg-dark-surface-card border border-luxury-gold/25 text-dark-on-surface placeholder:text-champagne-gold/75 font-body text-body-md focus:border-luxury-gold focus:ring-1 focus:ring-luxury-gold focus:outline-none">
+        </div>
+
+        <button type="button" aria-label="Open service filters, 2 active" class="relative inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full bg-dark-surface-card border border-luxury-gold/35 text-editorial-ivory shadow-[0_6px_18px_-4px_rgba(0,0,0,0.35)] transition-transform active:scale-95 hover:border-luxury-gold">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">tune</span>
+          <span class="absolute top-0.5 right-0.5 w-4 h-4 inline-flex items-center justify-center rounded-full bg-luxury-gold text-on-luxury-gold font-label text-[10px] font-semibold leading-none tabular-nums">2</span>
+        </button>
+      </div>
+
+      <!-- iOS Segmented Pill Tabs -->
+      <div role="tablist" aria-label="Service categories" class="grid grid-cols-3 gap-gutter-xs p-1 rounded-full bg-dark-surface-card border border-luxury-gold/25">
+        <button role="tab" aria-selected="true" type="button" class="min-h-10 min-w-0 px-1.5 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm whitespace-nowrap">
+          <span data-design-text-token="label-sm">Hair Care</span>
+        </button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-10 min-w-0 px-1.5 py-1.5 rounded-full text-champagne-gold font-label text-label-sm whitespace-nowrap hover:text-editorial-ivory">
+          <span data-design-text-token="label-sm">Skin &amp; Facials</span>
+        </button>
+        <button role="tab" aria-selected="false" type="button" class="min-h-10 min-w-0 px-1.5 py-1.5 rounded-full text-champagne-gold font-label text-label-sm whitespace-nowrap hover:text-editorial-ivory">
+          <span data-design-text-token="label-sm">Nails &amp; Bridal</span>
+        </button>
+      </div>
+
+      <!-- Active Filter Micro-Chips -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-surface-card border border-luxury-gold/25 text-editorial-ivory font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Hair Care</span>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-royal-midnight/75 border border-luxury-gold/45 text-champagne-gold font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">20% OFF ×</span>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-royal-midnight/75 border border-luxury-gold/45 text-champagne-gold font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Unisex ×</span>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Dual-Action Treatment List -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-6 flex flex-col gap-gutter-md">
+
+      <section aria-label="Hair Care services" class="flex flex-col gap-gutter-md">
+
+        <!-- 1. Haircuts & Styling -->
+        <article class="treatment-card rounded-lg bg-dark-surface-card border border-luxury-gold/20 p-gutter-lg shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Haircuts &amp; Styling</h2>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-royal-midnight/75 border border-luxury-gold/25 text-champagne-gold font-label text-label-sm tabular-nums" data-design-text-token="label-sm">20% OFF</span>
+            </div>
+            <button type="button" aria-label="Save Haircuts and Styling" class="w-8 h-8 -mt-1 -mr-1 shrink-0 rounded-full text-champagne-gold hover:text-luxury-gold inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">favorite_border</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-champagne-gold tabular-nums" data-design-text-token="body-sm">45 min · Precision cuts &amp; blowout</p>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" aria-pressed="false" class="add-bag-btn min-h-[40px] px-3 py-1.5 rounded-full bg-royal-midnight/75 text-editorial-ivory border border-luxury-gold/35 font-label text-label-sm transition-colors active:scale-95" data-design-text-token="label-sm">+ Bag</button>
+            <button type="button" class="min-h-[40px] px-3 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+          </div>
+        </article>
+
+        <!-- 2. Hair Spa Ritual -->
+        <article class="treatment-card rounded-lg bg-dark-surface-card border border-luxury-gold/20 p-gutter-lg shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Hair Spa Ritual</h2>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-royal-midnight/75 border border-luxury-gold/25 text-champagne-gold font-label text-label-sm tabular-nums" data-design-text-token="label-sm">20% OFF</span>
+            </div>
+            <button type="button" aria-label="Save Hair Spa Ritual" class="w-8 h-8 -mt-1 -mr-1 shrink-0 rounded-full text-champagne-gold hover:text-luxury-gold inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">favorite_border</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-champagne-gold tabular-nums" data-design-text-token="body-sm">60 min · Deep L’Oréal nourishment</p>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" aria-pressed="false" class="add-bag-btn min-h-[40px] px-3 py-1.5 rounded-full bg-royal-midnight/75 text-editorial-ivory border border-luxury-gold/35 font-label text-label-sm transition-colors active:scale-95" data-design-text-token="label-sm">+ Bag</button>
+            <button type="button" class="min-h-[40px] px-3 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+          </div>
+        </article>
+
+        <!-- 3. Global Hair Color -->
+        <article class="treatment-card rounded-lg bg-dark-surface-card border border-luxury-gold/20 p-gutter-lg shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Global Hair Color</h2>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-royal-midnight/75 border border-luxury-gold/25 text-champagne-gold font-label text-label-sm tabular-nums" data-design-text-token="label-sm">20% OFF</span>
+            </div>
+            <button type="button" aria-label="Save Global Hair Color" class="w-8 h-8 -mt-1 -mr-1 shrink-0 rounded-full text-champagne-gold hover:text-luxury-gold inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">favorite_border</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-champagne-gold tabular-nums" data-design-text-token="body-sm">120 min · Rich ammonia-free gloss</p>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" aria-pressed="false" class="add-bag-btn min-h-[40px] px-3 py-1.5 rounded-full bg-royal-midnight/75 text-editorial-ivory border border-luxury-gold/35 font-label text-label-sm transition-colors active:scale-95" data-design-text-token="label-sm">+ Bag</button>
+            <button type="button" class="min-h-[40px] px-3 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+          </div>
+        </article>
+
+        <!-- 4. Smoothening (In Bag) -->
+        <article class="treatment-card rounded-lg bg-dark-surface-card border border-luxury-gold/55 p-gutter-lg shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Smoothening</h2>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-royal-midnight/75 border border-luxury-gold/25 text-champagne-gold font-label text-label-sm" data-design-text-token="label-sm">Popular</span>
+            </div>
+            <button type="button" aria-label="Saved Smoothening" class="w-8 h-8 -mt-1 -mr-1 shrink-0 rounded-full text-luxury-gold inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-champagne-gold tabular-nums" data-design-text-token="body-sm">180 min · Silky sleek finish</p>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" aria-pressed="true" class="add-bag-btn min-h-[40px] px-3 py-1.5 rounded-full bg-luxury-gold/20 text-champagne-gold border border-luxury-gold font-label text-label-sm transition-colors active:scale-95" data-design-text-token="label-sm">✓ In Bag</button>
+            <button type="button" class="min-h-[40px] px-3 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+          </div>
+        </article>
+
+        <!-- 5. Keratin Treatment (In Bag) -->
+        <article class="treatment-card rounded-lg bg-dark-surface-card border border-luxury-gold/55 p-gutter-lg shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Keratin Treatment</h2>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-royal-midnight/75 border border-luxury-gold/25 text-champagne-gold font-label text-label-sm" data-design-text-token="label-sm">Popular</span>
+            </div>
+            <button type="button" aria-label="Save Keratin Treatment" class="w-8 h-8 -mt-1 -mr-1 shrink-0 rounded-full text-champagne-gold hover:text-luxury-gold inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">favorite_border</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-champagne-gold tabular-nums" data-design-text-token="body-sm">150 min · Frizz control &amp; shine</p>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" aria-pressed="true" class="add-bag-btn min-h-[40px] px-3 py-1.5 rounded-full bg-luxury-gold/20 text-champagne-gold border border-luxury-gold font-label text-label-sm transition-colors active:scale-95" data-design-text-token="label-sm">✓ In Bag</button>
+            <button type="button" class="min-h-[40px] px-3 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+          </div>
+        </article>
+
+        <!-- 6. Kera-Smoothening -->
+        <article class="treatment-card rounded-lg bg-dark-surface-card border border-luxury-gold/20 p-gutter-lg shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Kera-Smoothening</h2>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-royal-midnight/75 border border-luxury-gold/25 text-champagne-gold font-label text-label-sm tabular-nums" data-design-text-token="label-sm">20% OFF</span>
+            </div>
+            <button type="button" aria-label="Save Kera-Smoothening" class="w-8 h-8 -mt-1 -mr-1 shrink-0 rounded-full text-champagne-gold hover:text-luxury-gold inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">favorite_border</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-champagne-gold tabular-nums" data-design-text-token="body-sm">180 min · Smooth + repair blend</p>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" aria-pressed="false" class="add-bag-btn min-h-[40px] px-3 py-1.5 rounded-full bg-royal-midnight/75 text-editorial-ivory border border-luxury-gold/35 font-label text-label-sm transition-colors active:scale-95" data-design-text-token="label-sm">+ Bag</button>
+            <button type="button" class="min-h-[40px] px-3 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+          </div>
+        </article>
+
+        <!-- 7. Hair Botox -->
+        <article class="treatment-card rounded-lg bg-dark-surface-card border border-luxury-gold/20 p-gutter-lg shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Hair Botox</h2>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-royal-midnight/75 border border-luxury-gold/25 text-champagne-gold font-label text-label-sm" data-design-text-token="label-sm">New</span>
+            </div>
+            <button type="button" aria-label="Save Hair Botox" class="w-8 h-8 -mt-1 -mr-1 shrink-0 rounded-full text-champagne-gold hover:text-luxury-gold inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">favorite_border</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-champagne-gold tabular-nums" data-design-text-token="body-sm">150 min · Intense damage repair</p>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" aria-pressed="false" class="add-bag-btn min-h-[40px] px-3 py-1.5 rounded-full bg-royal-midnight/75 text-editorial-ivory border border-luxury-gold/35 font-label text-label-sm transition-colors active:scale-95" data-design-text-token="label-sm">+ Bag</button>
+            <button type="button" class="min-h-[40px] px-3 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+          </div>
+        </article>
+
+        <!-- 8. Nano Plastia -->
+        <article class="treatment-card rounded-lg bg-dark-surface-card border border-luxury-gold/20 p-gutter-lg shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Nano Plastia</h2>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-royal-midnight/75 border border-luxury-gold/25 text-champagne-gold font-label text-label-sm" data-design-text-token="label-sm">Signature</span>
+            </div>
+            <button type="button" aria-label="Save Nano Plastia" class="w-8 h-8 -mt-1 -mr-1 shrink-0 rounded-full text-luxury-gold inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-champagne-gold tabular-nums text-balance" data-design-text-token="body-sm">180 min · Formaldehyde-free mirror shine</p>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" aria-pressed="false" class="add-bag-btn min-h-[40px] px-3 py-1.5 rounded-full bg-royal-midnight/75 text-editorial-ivory border border-luxury-gold/35 font-label text-label-sm transition-colors active:scale-95" data-design-text-token="label-sm">+ Bag</button>
+            <button type="button" class="min-h-[40px] px-3 py-1.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm transition-transform active:scale-95" data-design-text-token="label-sm">Book Now</button>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Preview Note for Skin & Nails/Bridal -->
+      <aside aria-label="Other treatment categories" class="rounded-lg bg-dark-surface-card/75 border border-luxury-gold/20 px-gutter-lg py-gutter-md flex flex-col gap-1">
+        <p class="font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">
+          <span class="font-semibold text-dark-on-surface">Skin &amp; Facials:</span> Advance Facial, Hydra Facial
+        </p>
+        <p class="font-body text-body-sm text-champagne-gold" data-design-text-token="body-sm">
+          <span class="font-semibold text-dark-on-surface">Nails &amp; Bridal:</span> Nail Extensions, Bridal/Party Makeup, Tattoos, Hair Removal
+        </p>
+      </aside>
+
+    </main>
+
+    <!-- Sticky Bottom Stack: Floating Luxury Gold Checkout Bar + 4-Tab Frosted Dock -->
+    <div class="sticky bottom-0 z-30 px-page-margin pt-2 pb-2 bg-gradient-to-t from-dark-surface via-dark-surface/95 to-transparent flex flex-col gap-gutter-sm">
+
+      <button type="button" class="w-full min-h-[48px] px-5 py-3 rounded-full bg-dark-primary text-dark-on-primary shadow-[0_12px_28px_-8px_rgba(212,175,55,0.4)] flex items-center justify-between gap-gutter-md transition-transform active:scale-[0.99]">
+        <span class="font-label text-label-lg tabular-nums text-dark-on-primary" data-design-text-token="label-lg">2 in Bag · ~5h 30m</span>
+        <span class="font-label text-label-lg text-royal-midnight font-semibold" data-design-text-token="label-lg">Checkout →</span>
+      </button>
+
+      <nav aria-label="Primary navigation">
+        <div role="tablist" aria-label="Primary app tabs" class="grid grid-cols-4 items-center px-2 py-1.5 rounded-full bg-royal-midnight/90 backdrop-blur-xl border border-luxury-gold/25 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.5)]">
+          <button role="tab" aria-selected="false" type="button" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-full text-champagne-gold/75 font-label text-label-sm hover:text-editorial-ivory">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm">Home</span>
+          </button>
+          <button role="tab" aria-selected="true" type="button" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-full text-luxury-gold font-label text-label-sm">
+            <span class="material-symbols-outlined text-[20px] text-luxury-gold" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 300;" aria-hidden="true">spa</span>
+            <span data-design-text-token="label-sm">Services</span>
+          </button>
+          <button role="tab" aria-selected="false" type="button" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-full text-champagne-gold/75 font-label text-label-sm hover:text-editorial-ivory">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">local_offer</span>
+            <span data-design-text-token="label-sm">Offers</span>
+          </button>
+          <button role="tab" aria-selected="false" type="button" class="flex flex-col items-center justify-center gap-0.5 min-h-[44px] rounded-full text-champagne-gold/75 font-label text-label-sm hover:text-editorial-ivory">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;wght&#39; 300;" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-sm">Book</span>
+          </button>
+        </div>
+
+        <div class="flex justify-center pt-2.5 pb-1" aria-hidden="true">
+          <div class="w-32 h-1 rounded-full bg-luxury-gold/30"></div>
+        </div>
+      </nav>
+    </div>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,98 @@
+Build a complete, production-quality, fully interactive mobile-first iOS-style PWA prototype for "TPS Hair & Beauty Studio (Transform Professional Salon · by L'Oréal Professionnel Paris · Est. 2021)" in Bongaigaon, Assam.
+=========================================
+1. DUAL-THEME BRAND SYSTEM (LIGHT + DARK)
+=========================================
+Support full live Light Mode & Dark Mode switching (persisted in localStorage, toggled via the Account & Preferences sheet):
+- LIGHT MODE ("Editorial Ivory"):
+  * App Canvas: Warm Ivory #F9F6F0 | Cards: Pure White #FFFFFF (1px border #E8E3D9)
+  * Primary Text: Rich Charcoal #1E1E1E | Secondary Text: #5A6270
+  * Primary Buttons/Active Pills: Royal Midnight #0C1A35 (white text)
+  * Luxury Accent / Hero CTA: Luxury Gold #D4AF37 (#0C1A35 text)
+  * Bottom Dock: Frosted White (rgba(255,255,255,0.88) + backdrop-blur-xl)
+- DARK MODE ("Royal Midnight Luxury"):
+  * App Canvas: Royal Midnight #0C1A35 | Cards: Classic Navy #1B2E5C (subtle 1px Luxury Gold/20% border)
+  * Primary Text: Warm Ivory #F9F6F0 | Secondary Text: Champagne Gold/80% #E5C478
+  * Primary Buttons/Active Pills: Luxury Gold #D4AF37 (#0C1A35 text)
+  * Bottom Dock: Frosted Midnight Navy (rgba(12,26,53,0.90) + backdrop-blur-xl, subtle gold top border)
+- Shared Status Green: #1E6B3A on #EBF5EE (Light) / #6EE7B7 on #103227 (Dark).
+- Typography: Load Google Fonts "Playfair Display" (editorial serif headings) + "Montserrat" (clean UI body/labels).
+- Exact TPS Circular Crest Logo (faithfully modeled on my uploaded logo — curved top text "TRANSFORM PROFESSIONAL SALON", bold brush-style "TPS" monogram center, "L'ORÉAL / PROFESSIONNEL (inside bar) / PARIS" below):
+  * Light Mode crest: White interior, Royal Midnight #0C1A35 ring & text.
+  * Dark Mode crest: Royal Midnight #0C1A35 interior, Luxury Gold #D4AF37 ring & Warm Ivory/Gold text.
+  * Keep a clean `BRAND_MEDIA` config object at the top of the app so real Hostinger/WordPress image & .mp4 video URLs can be swapped in easily in one place.
+=========================================
+2. VIEWPORT, SAFE AREAS & NATIVE iOS SHELL
+=========================================
+- Desktop preview: Display centered inside a sleek 390px wide mobile phone frame with rounded corners & soft shadow.
+- Mobile devices: Full 100% width and 100dvh height with proper iPhone env(safe-area-inset-top) and env(safe-area-inset-bottom) padding.
+- Fixed Floating Frosted-Glass 4-Tab Bottom Dock: Home | Services | Offers | Book.
+- Every scrollable screen MUST have generous bottom padding (pb-36) so NO card, text, or button ever hides behind the dock or floating bag bar.
+- Include smooth iOS toast notifications ("✓ Added to Bag", "✓ Saved to Looks", "✓ Code TPS20 Copied").
+=========================================
+3. UNIFIED HEADER & INTERACTIVE SHEETS
+=========================================
+Header (Option 2 Seamless Translucent Overlay on Home hero; clean frosted sticky bar on Services/Offers/Book):
+- LEFT: Circular TPS Logo (Light/Dark auto-swap!) + "TPS Studio" + clickable subtitle "Bongaigaon ▾" (opens Branch & Directions sheet).
+- RIGHT: ONE unified frosted-glass capsule pill (rounded-full, backdrop-blur-xl, subtle vertical hairline dividers) housing 3 icons tightly joined as one control:
+  1) Booking Bag / Cart icon (with live Luxury Gold badge count) -> opens Booking Bag Sheet
+  2) Call / WhatsApp icon -> opens Quick Contact Sheet (+91 60029 02208 Main | +91 70027 10898 Bridal)
+  3) Account / Profile icon -> opens Account & Preferences Sheet
+Implement ALL 5 smooth iOS Slide-Up Bottom Sheets (rounded-t-[28px], drag handle, dimmed backdrop):
+1. ACCOUNT & PREFERENCES SHEET (guest-friendly, NO forced login wall):
+   - Guest header ("Welcome, Guest" + optional non-blocking "Sign in with Phone" info modal) + TPS logo.
+   - 3 quick tiles: "My Bookings (live count)", "Saved Looks (live count)", "VIP Pass (TPS20)".
+   - Live Saved Looks list (items hearted with ♡) with tap to Book or Remove.
+   - Live My Bookings history (saved to localStorage whenever a booking is submitted!) with one-tap "Rebook".
+   - Studio Branch switcher: "Bongaigaon (Active)" | "Goalpara (@tps.goalpara)".
+   - Appearance segmented toggle: "Light | Dark" (live switches entire app!).
+   - Quick links: Google Maps Directions, Call Main (+91 60029 02208), Call Bridal (+91 70027 10898), Hours (Daily 10 AM – 9 PM).
+2. SERVICE FILTERS SHEET:
+   - "For": All | Women | Men
+   - "Highlights": 20% OFF | Popular | Signature | New
+   - "Duration": Under 60 min | 1–2 hrs | 2+ hrs
+   - "Sort By": Recommended | Shortest First | Most Popular
+   - Reset button + live count primary button ("Show X Services").
+3. BOOKING BAG (CART) SHEET:
+   - Shows all added services with duration & removable × button.
+   - Auto-calculates total estimated duration (e.g., "~5h 30m").
+   - Promo code input/pill ("TPS20 — Flat 20% OFF Applied").
+   - "+ Add Another Service" + primary "Proceed to Book →" (jumps straight to Book tab).
+4. REEL / LOOK PREVIEW SHEET:
+   - Large vertical 9:16 preview (supports .mp4 <video autoplay loop muted playsInline> or image), Save ♡ toggle, Share button (native Web Share API or copy link), "Watch More on @tps.bongaigaon ↗", and "Book This Look →".
+5. BRANCH & CONTACT SHEET:
+   - Bongaigaon (Chapaguri Rd, Rolling Mill, Opp. Smart Bazaar, near Indian Oil Petrol Pump, Amguri, Bongaigaon 783380 · Open Daily 10 AM – 9 PM) + Goalpara (@tps.goalpara) + one-tap Directions & WhatsApp lines.
+=========================================
+4. ALL 4 SCREENS (COMPLETE REAL FEATURES)
+=========================================
+TAB 1 — HOME:
+- Seamless full-bleed hero showcase (3 swipeable/auto-cycling slides, subtle corner mute toggle icon above 3 gold dots, "★ 4.8 (229+)" pill, "Open until 9 PM" green pill, "Flat 20% OFF" headline, "Claim Offer →" CTA).
+- Quick category pills (All, Hair Care, Skin & Facials, Nails & Bridal) filtering Signature Services live.
+- "Real Transformations" (@tps.bongaigaon) horizontal 9:16 Reels row (8 reels stored in `INSTAGRAM_REELS` array, each with ♡ wishlist heart & play icon opening Reel Preview Sheet).
+- Uniform 4:3 "Signature Services" 2x2 grid (Nano Plastia, Hydra Facial, Keratin & Spa, Bridal Makeup) with dual "+ Bag" & "Book Now" buttons.
+- 4-tile Brand Trust Strip: "Est. 2021", "4.8 ★ Google (229+)", "L'Oréal Partner", "2 Branches".
+- Interactive Before / After Nano Plastia Drag Slider (touch + mouse draggable Luxury Gold vertical divider comparing unstyled frizzy hair vs sleek mirror-shine straight hair).
+- Unisex Split Cards: "For Her" (Hair, Skin & Bridal) | "For Him" (Cuts, Hair Steam & Grooming) -> jumps to Services with matching gender filter pre-applied!
+- Verified Google Ratings Strip: "4.8★ Google (229)", "4.8★ Magicpin", "4.7★ Justdial (228)", NO fabricated fake reviewer names + "Read Reviews on Google ↗".
+- Verified Google Maps Studio Card: Embedded responsive Google Maps iframe (centered on "TPS Hair & Beauty Studio Chapaguri Road opposite Smart Bazaar Bongaigaon"), exact address, Daily 10 AM – 9 PM, "Wheelchair-accessible seating" chip, "Directions" & "Call" buttons.
+- 4-item Expandable FAQ Accordion.
+TAB 2 — SERVICES (ALL 14 REAL SERVICES):
+- Search bar + dedicated circular Filter button (tune sliders icon with live gold active-filter count badge!).
+- Segmented tabs: Hair Care | Skin & Facials | Nails & Bridal.
+- Complete real menu with gender/tag/duration metadata so ALL filters work accurately:
+  * Hair Care: Haircuts & Styling (45m, Unisex, 20% OFF), Hair Spa Ritual (60m, Unisex, 20% OFF), Global Hair Color (120m, Unisex, 20% OFF), Smoothening (180m, Women, Popular), Keratin Treatment (150m, Unisex, Popular), Kera-Smoothening (180m, Women, 20% OFF), Hair Botox (150m, Women, New), Nano Plastia (180m, Women, Signature).
+  * Skin & Facials: Advance Facial (60m, Unisex, 20% OFF), Hydra Facial (75m, Unisex, Signature).
+  * Nails & Bridal: Nail Extensions (90m, Women, Popular), Bridal / Party Makeup (120m, Women, Signature), Artistic Tattoos (60m, Unisex, New), Hair Removal (45m, Women, 20% OFF).
+- Each card: Title, tag pill, ♡ save heart, duration + 1-line benefit, and DUAL bottom buttons: "+ Bag" (toggles "✓ In Bag") + "Book Now" (goes directly to Book tab).
+- Floating Royal Midnight (Light) / Luxury Gold (Dark) bar right above dock when bag has items: "[X] in Bag · ~[time] · Checkout →".
+TAB 3 — OFFERS & LOOKS:
+- Royal Midnight #0C1A35 Digital VIP Pass with Luxury Gold foil border, subtle TPS crest watermark, "ESTABLISHED 2021 · UNISEX SALON", "Flat 20% OFF", dashed "TPS20" code box with working "Copy" button, and "Claim on WhatsApp →".
+- Gold-ring Instagram Highlight circles (Hair Color, Keratin, Hair Spa, Men's Care, Client Love).
+- Curated Ritual Combos ("Smooth & Shine Hair Ritual" & "Glass Skin & Glow Prep") with working "+ Bag" and "Book Combo".
+- Filterable @tps.bongaigaon Lookbook masonry grid with ♡ Save & "I Want This Look" sheet/WhatsApp action.
+TAB 4 — BOOK VISIT:
+- Selected Services Summary Card showing live bag chips (× remove), total duration, "+ Add more" link, and green "Flat 20% OFF (TPS20) Applied" badge.
+- Clean form: Full Name, +91 Mobile/WhatsApp Number, Preferred Date (defaults to tomorrow), interactive Time Slot chips (11:00 AM, 1:00 PM, 3:30 PM, 5:30 PM, 7:00 PM).
+- Selectable Booking Line pills: "+91 60029 02208 (Main Desk)" | "+91 70027 10898 (Bridal & Inquiries)".
+- Primary Luxury Gold button: "Confirm on WhatsApp →" (saves booking to localStorage "My Bookings" AND opens https://wa.me/... pre-filled with Name, Phone, Services, Date, Time, and promo code TPS20!).
+- Secondary button: "Submit Booking Request Form" (saves to "My Bookings" and displays a crisp iOS booking receipt confirmation modal!).
+- Studio Visit Card topped with centered circular TPS crest, exact Bongaigaon address, Daily 10 AM – 9 PM, "Get Directions on Google Maps" button, and "@tps.goalpara" branch link. You can hotlink images from the html
