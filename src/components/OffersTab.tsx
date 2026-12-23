@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Copy, Check, Heart, ArrowRight, MessageCircle } from 'lucide-react';
+import { Copy, Check, Heart, ArrowRight, MessageCircle, Play } from 'lucide-react';
 import {
   BOOKING_LINES,
   BranchId,
@@ -15,7 +15,7 @@ import {
 } from '../data/studioData';
 import { StandardHeader } from './Header';
 import { TpsCrestLogo } from './TpsCrestLogo';
-import { SafeImage } from './SafeImage';
+import { SafeImage, VideoThumb } from './SafeImage';
 
 interface OffersTabProps {
   theme: ThemeMode;
@@ -313,16 +313,44 @@ export function OffersTab({
                   key={item.id}
                   className="break-inside-avoid rounded-[18px] overflow-hidden bg-white dark:bg-classic-navy border border-hairline-border dark:border-luxury-gold/20 shadow-[0_8px_20px_-6px_rgba(12,26,53,0.06)] dark:shadow-[0_12px_24px_-8px_rgba(0,0,0,0.35)]"
                 >
-                  <div className={`relative w-full overflow-hidden ${item.tall ? 'aspect-[3/4]' : 'aspect-square'}`}>
-                    <SafeImage
-                      src={item.image}
-                      fallbackSrc={item.fallbackImage}
-                      alt={item.title}
-                      className="w-full h-full object-cover object-center"
-                    />
+                  <div
+                    className={`relative w-full overflow-hidden bg-royal-midnight ${item.tall ? 'aspect-[3/4]' : 'aspect-square'} ${item.reelId ? 'cursor-pointer' : ''}`}
+                    onClick={() => {
+                      if (!item.reelId) return;
+                      const found = INSTAGRAM_REELS.find((r) => r.id === item.reelId);
+                      if (found) onOpenReel(found);
+                    }}
+                  >
+                    {item.videoUrl ? (
+                      <VideoThumb
+                        src={item.videoUrl}
+                        alt={item.title}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    ) : (
+                      <SafeImage
+                        src={item.image || item.fallbackImage}
+                        fallbackSrc={item.fallbackImage}
+                        alt={item.title}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    )}
+
+                    {item.videoUrl && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-2.5 left-2.5 w-7 h-7 rounded-full bg-royal-midnight/65 backdrop-blur-md border border-luxury-gold/45 flex items-center justify-center text-luxury-gold"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-luxury-gold ml-0.5" />
+                      </span>
+                    )}
+
                     <button
                       type="button"
-                      onClick={() => onToggleSave(item.id)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleSave(item.id);
+                      }}
                       aria-label={isSaved ? `Remove ${item.title} from saved looks` : `Save ${item.title}`}
                       className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-royal-midnight/65 backdrop-blur-md border flex items-center justify-center transition-colors ${
                         isSaved

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Play,
   Heart,
@@ -35,8 +35,8 @@ import {
   VERIFIED_RATING_LABEL,
 } from '../data/studioData';
 import { HeroOverlayHeader } from './Header';
-import { SafeImage } from './SafeImage';
-import { BeforeAfterSlider } from './BeforeAfterSlider';
+import { SafeImage, VideoThumb } from './SafeImage';
+import { StudioGalleryCarousel } from './StudioGalleryCarousel';
 import { TpsCrestLogo } from './TpsCrestLogo';
 
 export interface ServicesNavigationOptions {
@@ -88,8 +88,8 @@ const CIRCULAR_CATEGORY_TILES: CircularCategoryTile[] = [
     label: 'Hair',
     kind: 'photo',
     image: BRAND_MEDIA.categoryTiles.hair,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
-    objectPositionClass: 'object-top',
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_2,
+    objectPositionClass: 'object-center',
     action: 'services',
     opts: { category: 'hair', showAll: false, gender: 'All', keratinFocus: false },
   },
@@ -98,7 +98,7 @@ const CIRCULAR_CATEGORY_TILES: CircularCategoryTile[] = [
     label: 'Keratin',
     kind: 'photo',
     image: BRAND_MEDIA.categoryTiles.keratin,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SHELF,
     objectPositionClass: 'object-center',
     action: 'services',
     opts: { category: 'hair', showAll: false, gender: 'All', keratinFocus: true },
@@ -108,7 +108,7 @@ const CIRCULAR_CATEGORY_TILES: CircularCategoryTile[] = [
     label: 'Skin',
     kind: 'photo',
     image: BRAND_MEDIA.categoryTiles.skin,
-    fallbackImage: BRAND_MEDIA.local.hydraFacial,
+    fallbackImage: BRAND_MEDIA.images.FACIAL_1,
     objectPositionClass: 'object-center',
     action: 'services',
     opts: { category: 'skin', showAll: false, gender: 'All', keratinFocus: false },
@@ -118,7 +118,7 @@ const CIRCULAR_CATEGORY_TILES: CircularCategoryTile[] = [
     label: 'Nails',
     kind: 'photo',
     image: BRAND_MEDIA.categoryTiles.nails,
-    fallbackImage: BRAND_MEDIA.local.nailsEditorial,
+    fallbackImage: BRAND_MEDIA.images.RECEPTION,
     objectPositionClass: 'object-center',
     action: 'services',
     opts: { category: 'bridal', showAll: false, gender: 'All', keratinFocus: false },
@@ -128,8 +128,8 @@ const CIRCULAR_CATEGORY_TILES: CircularCategoryTile[] = [
     label: 'Bridal',
     kind: 'photo',
     image: BRAND_MEDIA.categoryTiles.bridal,
-    fallbackImage: BRAND_MEDIA.local.bridalMakeup,
-    objectPositionClass: 'object-top',
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_1,
+    objectPositionClass: 'object-center',
     action: 'services',
     opts: { category: 'bridal', showAll: false, gender: 'All', keratinFocus: false },
   },
@@ -138,8 +138,8 @@ const CIRCULAR_CATEGORY_TILES: CircularCategoryTile[] = [
     label: 'Men',
     kind: 'photo',
     image: BRAND_MEDIA.categoryTiles.men,
-    fallbackImage: BRAND_MEDIA.local.mensGrooming,
-    objectPositionClass: 'object-top',
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_1,
+    objectPositionClass: 'object-center',
     action: 'services',
     opts: { showAll: true, gender: 'Men', keratinFocus: false },
   },
@@ -170,14 +170,29 @@ export function HomeTab({
 }: HomeTabProps) {
   const [heroIdx, setHeroIdx] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
+  const [heroVideoErrors, setHeroVideoErrors] = useState<Record<string, boolean>>({});
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
+  const heroVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5500);
+    }, 6500);
     return () => clearInterval(timer);
   }, []);
+
+  // Autoplay ONLY the active hero video slide; pause inactive slides cleanly
+  useEffect(() => {
+    heroVideoRefs.current.forEach((vid, idx) => {
+      if (!vid) return;
+      vid.muted = isMuted;
+      if (idx === heroIdx) {
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    });
+  }, [heroIdx, isMuted]);
 
   const currentSlide = HERO_SLIDES[heroIdx];
   const currentBranch = BRANCHES[branch];
@@ -187,10 +202,10 @@ export function HomeTab({
   const handleSlideCta = () => {
     if (currentSlide.ctaAction === 'offers') {
       onGoToOffers();
-    } else if (currentSlide.ctaAction === 'services-hair') {
+    } else if (currentSlide.ctaAction === 'services-hair' || currentSlide.ctaAction === 'services-color') {
       onGoToServices({ category: 'hair', gender: 'All' });
     } else {
-      onGoToServices({ category: 'bridal', gender: 'All' });
+      onGoToServices({ category: 'hair', gender: 'All' });
     }
   };
 
@@ -206,12 +221,42 @@ export function HomeTab({
         aria-label="Featured studio showcase"
         className="relative w-full min-h-[438px] rounded-b-[20px] overflow-hidden bg-royal-midnight border-b border-transparent dark:border-luxury-gold/25 shadow-[0_16px_36px_-12px_rgba(12,26,53,0.28)] dark:shadow-[0_16px_36px_-12px_rgba(0,0,0,0.5)] flex flex-col justify-between"
       >
-        <SafeImage
-          src={currentSlide.image}
-          fallbackSrc={currentSlide.fallbackImage}
-          alt={currentSlide.headline}
-          className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500"
-        />
+        {HERO_SLIDES.map((slide, idx) => {
+          const isActive = idx === heroIdx;
+          const hasError = Boolean(heroVideoErrors[slide.id]);
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 transition-opacity duration-500 ${
+                isActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            >
+              {!hasError ? (
+                <video
+                  ref={(el) => {
+                    heroVideoRefs.current[idx] = el;
+                  }}
+                  src={slide.videoUrl}
+                  muted={isMuted}
+                  loop
+                  playsInline
+                  preload="metadata"
+                  onError={() =>
+                    setHeroVideoErrors((prev) => ({ ...prev, [slide.id]: true }))
+                  }
+                  className="w-full h-full object-cover object-center"
+                />
+              ) : (
+                <SafeImage
+                  src={slide.fallbackImage}
+                  alt={slide.headline}
+                  className="w-full h-full object-cover object-center"
+                />
+              )}
+            </div>
+          );
+        })}
         <div
           className="absolute inset-0 bg-gradient-to-b from-royal-midnight/60 via-royal-midnight/15 to-royal-midnight/95"
           aria-hidden="true"
@@ -379,17 +424,17 @@ export function HomeTab({
           </div>
         </section>
 
-        {/* 3. Real Transformations (@tps.bongaigaon) 9:16 Reels Row (8 Reels) */}
+        {/* 3. Real Transformations (@tps.bongaigaon) 9:16 Reels Row (6 Playable Videos) */}
         <section aria-label="Real Transformations Reels" className="flex flex-col gap-3">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="font-headline text-[22px] font-semibold text-charcoal-espresso dark:text-editorial-ivory leading-tight">
+            <h2 className="font-headline text-[18px] sm:text-[20px] font-semibold text-charcoal-espresso dark:text-editorial-ivory leading-tight whitespace-nowrap">
               Real Transformations
             </h2>
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[12px] font-medium text-champagne-gold-deep dark:text-champagne-gold whitespace-nowrap hover:underline"
+              className="text-[12px] font-medium text-champagne-gold-deep dark:text-champagne-gold whitespace-nowrap shrink-0 hover:underline"
             >
               @tps.bongaigaon →
             </a>
@@ -405,9 +450,8 @@ export function HomeTab({
                     className="relative w-[132px] aspect-[9/16] rounded-[18px] overflow-hidden border border-luxury-gold/45 bg-royal-midnight dark:bg-classic-navy shrink-0 shadow-[0_8px_20px_-6px_rgba(12,26,53,0.16)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)] cursor-pointer group"
                     onClick={() => onOpenReel(reel)}
                   >
-                    <SafeImage
-                      src={reel.image}
-                      fallbackSrc={reel.fallbackImage}
+                    <VideoThumb
+                      src={reel.videoUrl}
                       alt={reel.title}
                       className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     />
@@ -482,17 +526,27 @@ export function HomeTab({
                   className="rounded-[18px] bg-white dark:bg-classic-navy border border-hairline-border dark:border-luxury-gold/20 overflow-hidden shadow-[0_8px_24px_-6px_rgba(12,26,53,0.06)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col"
                 >
                   <div className="w-full aspect-[4/3] overflow-hidden bg-blush-cream dark:bg-royal-midnight">
-                    <SafeImage
-                      src={service.image}
-                      fallbackSrc={service.fallbackImage}
-                      alt={service.name}
-                      className="w-full h-full object-cover object-center"
-                    />
+                    {service.id === 'nano-plastia' && service.videoPreview ? (
+                      <VideoThumb
+                        src={service.videoPreview}
+                        alt={service.name}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    ) : (
+                      <SafeImage
+                        src={service.image}
+                        fallbackSrc={service.fallbackImage}
+                        alt={service.name}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    )}
                   </div>
                   <div className="p-3 flex flex-col justify-between gap-2.5 flex-1">
                     <div className="flex flex-col gap-0.5">
                       <h3 className="text-[14px] font-semibold text-charcoal-espresso dark:text-editorial-ivory leading-snug">
-                        {service.name.replace(' / Party Makeup', ' Makeup').replace(' Treatment', ' & Spa')}
+                        {service.name
+                          .replace('Bridal / Party Makeup', 'Bridal & Glam')
+                          .replace('Keratin Treatment', 'Keratin & Spa')}
                       </h3>
                       <p className="text-[12px] text-muted-taupe dark:text-champagne-gold leading-snug">
                         {service.shortSubtitle}
@@ -558,8 +612,8 @@ export function HomeTab({
           ))}
         </section>
 
-        {/* 6. Interactive Before / After Nano Plastia Drag Slider */}
-        <BeforeAfterSlider />
+        {/* 6. Inside TPS Studio Real Gallery Carousel */}
+        <StudioGalleryCarousel />
 
         {/* 7. Unisex Split Cards: For Her | For Him */}
         <section aria-label="Unisex salon experiences" className="grid grid-cols-2 gap-3">
@@ -569,8 +623,8 @@ export function HomeTab({
             className="relative rounded-[20px] overflow-hidden aspect-[4/5] border border-hairline-border dark:border-luxury-gold/25 bg-royal-midnight dark:bg-classic-navy shadow-[0_8px_24px_-6px_rgba(12,26,53,0.1)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)] text-left group"
           >
             <SafeImage
-              src={SERVICES.find((s) => s.id === 'bridal-makeup')!.image}
-              fallbackSrc={SERVICES.find((s) => s.id === 'bridal-makeup')!.fallbackImage}
+              src={BRAND_MEDIA.images.FACIAL_2}
+              fallbackSrc={BRAND_MEDIA.images.RECEPTION}
               alt="For Her hair, skin and bridal services"
               className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
             />
@@ -591,8 +645,8 @@ export function HomeTab({
             className="relative rounded-[20px] overflow-hidden aspect-[4/5] border border-hairline-border dark:border-luxury-gold/25 bg-royal-midnight dark:bg-classic-navy shadow-[0_8px_24px_-6px_rgba(12,26,53,0.1)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.4)] text-left group"
           >
             <SafeImage
-              src={SERVICES.find((s) => s.id === 'artistic-tattoos')!.image}
-              fallbackSrc={SERVICES.find((s) => s.id === 'artistic-tattoos')!.fallbackImage}
+              src={BRAND_MEDIA.images.INTERIOR_2}
+              fallbackSrc={BRAND_MEDIA.images.INTERIOR_1}
               alt="For Him precision cuts and spa"
               className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
             />
@@ -606,6 +660,44 @@ export function HomeTab({
               </h3>
             </div>
           </button>
+        </section>
+
+        {/* 7b. Meet the Studio Heritage Card */}
+        <section
+          aria-label="Meet the Studio heritage"
+          className="rounded-[20px] bg-white dark:bg-classic-navy border border-hairline-border dark:border-luxury-gold/25 p-4 shadow-[0_8px_24px_-6px_rgba(12,26,53,0.06)] dark:shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] flex flex-col gap-3"
+        >
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="font-headline text-[20px] font-semibold text-charcoal-espresso dark:text-editorial-ivory leading-tight">
+              Meet the Studio
+            </h2>
+            <span className="text-[11px] font-semibold text-champagne-gold-deep dark:text-luxury-gold whitespace-nowrap">
+              Est. 2021
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="w-full aspect-[4/3] rounded-[14px] overflow-hidden border border-hairline-border dark:border-luxury-gold/20 bg-blush-cream dark:bg-royal-midnight">
+              <SafeImage
+                src={BRAND_MEDIA.images.TEAM_OPENING}
+                fallbackSrc={BRAND_MEDIA.images.RECEPTION}
+                alt="TPS Hair and Beauty Studio grand opening with founder"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div className="w-full aspect-[4/3] rounded-[14px] overflow-hidden border border-hairline-border dark:border-luxury-gold/20 bg-blush-cream dark:bg-royal-midnight">
+              <SafeImage
+                src={BRAND_MEDIA.images.TEAM_GROUP}
+                fallbackSrc={BRAND_MEDIA.images.INTERIOR_1}
+                alt="TPS Hair and Beauty Studio team celebration"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+
+          <p className="text-[12px] text-muted-taupe dark:text-champagne-gold leading-relaxed">
+            Founded in Bongaigaon as Transform Professional Salon, TPS partners with L&apos;Oréal Professionnel Paris to bring authentic unisex hair, skin, and bridal artistry to Assam.
+          </p>
         </section>
 
         {/* 8. Verified Google Ratings Strip */}
@@ -669,6 +761,15 @@ export function HomeTab({
               className="w-5 h-5 text-champagne-gold-deep dark:text-luxury-gold shrink-0 mt-0.5"
               strokeWidth={2}
               aria-hidden="true"
+            />
+          </div>
+
+          <div className="w-full aspect-[16/9] rounded-[14px] overflow-hidden border border-hairline-border dark:border-luxury-gold/25 bg-blush-cream dark:bg-royal-midnight">
+            <SafeImage
+              src={BRAND_MEDIA.images.SALON_OUTSIDE}
+              fallbackSrc={BRAND_MEDIA.images.RECEPTION}
+              alt="TPS Hair and Beauty Studio Exterior Bongaigaon"
+              className="w-full h-full object-cover object-center"
             />
           </div>
 

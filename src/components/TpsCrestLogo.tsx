@@ -1,5 +1,5 @@
-import { useId } from 'react';
-import { ThemeMode } from '../data/studioData';
+import { useId, useState } from 'react';
+import { BRAND_MEDIA, ThemeMode } from '../data/studioData';
 
 interface TpsCrestLogoProps {
   theme: ThemeMode;
@@ -9,7 +9,27 @@ interface TpsCrestLogoProps {
 export function TpsCrestLogo({ theme, className = 'w-10 h-10' }: TpsCrestLogoProps) {
   const rawId = useId();
   const pathId = `tps-crest-arc-${rawId.replace(/:/g, '')}`;
+  const [imgFailed, setImgFailed] = useState(false);
   const isDark = theme === 'dark';
+
+  if (!imgFailed) {
+    return (
+      <span
+        className={`${className} shrink-0 rounded-full overflow-hidden inline-flex items-center justify-center shadow-sm ${
+          isDark
+            ? 'bg-royal-midnight border-[1.5px] border-luxury-gold/80 p-0.5'
+            : 'bg-white border border-royal-midnight/15 p-0.5'
+        }`}
+      >
+        <img
+          src={BRAND_MEDIA.images.LOGO}
+          alt="Transform Professional Salon Logo"
+          className="w-full h-full rounded-full object-cover"
+          onError={() => setImgFailed(true)}
+        />
+      </span>
+    );
+  }
 
   const bgFill = isDark ? '#0C1A35' : '#FFFFFF';
   const ringStroke = isDark ? '#D4AF37' : '#0C1A35';

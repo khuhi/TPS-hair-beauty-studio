@@ -50,7 +50,7 @@ export default function App() {
     loadLS<string[]>('tps_bag', ['smoothening', 'keratin-treatment'])
   );
   const [savedIds, setSavedIds] = useState<string[]>(() =>
-    loadLS<string[]>('tps_saved', ['reel-bridal-glow', 'nano-plastia'])
+    loadLS<string[]>('tps_saved', ['reel-nano-plastia', 'nano-plastia'])
   );
   const [bookings, setBookings] = useState<BookingRecord[]>(() =>
     loadLS<BookingRecord[]>('tps_bookings', [])

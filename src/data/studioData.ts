@@ -19,6 +19,7 @@ export interface ServiceItem {
   popularity: number;
   signature?: boolean;
   image: string;
+  videoPreview?: string;
   fallbackImage: string;
 }
 
@@ -27,9 +28,8 @@ export interface ReelItem {
   title: string;
   categoryLabel: string;
   category: ServiceCategory;
-  image: string;
+  videoUrl: string;
   fallbackImage: string;
-  videoUrl?: string;
   caption: string;
   serviceId: string;
   likesLabel: string;
@@ -41,10 +41,17 @@ export interface HeroSlide {
   headline: string;
   subline: string;
   ctaLabel: string;
-  ctaAction: 'offers' | 'services-hair' | 'services-bridal';
-  image: string;
+  ctaAction: 'offers' | 'services-hair' | 'services-color';
+  videoUrl: string;
   fallbackImage: string;
   reelId: string;
+}
+
+export interface StudioGalleryPhoto {
+  id: string;
+  image: string;
+  caption: string;
+  subtitle: string;
 }
 
 export interface HighlightStory {
@@ -71,9 +78,11 @@ export interface LookbookItem {
   title: string;
   category: ServiceCategory;
   categoryLabel: string;
-  image: string;
+  image?: string;
+  videoUrl?: string;
   fallbackImage: string;
   serviceId: string;
+  reelId?: string;
   tall?: boolean;
 }
 
@@ -99,44 +108,44 @@ export interface FaqItem {
 }
 
 /**
- * BRAND_MEDIA — Single config object for easy Hostinger/WordPress image & .mp4 swaps.
- * Local generated images are paired as instant fallbacks so media never breaks.
+ * BRAND_MEDIA — All 21 real TPS Hair & Beauty Studio files served from /public/images/
+ * Zero AI stock images or external placeholder hosts anywhere in the app.
  */
 export const BRAND_MEDIA = {
-  // Primary locally bundled studio photography
-  local: {
-    heroHair: '/src/assets/images/hero_hair_reel_1797926628884.jpg',
-    nanoPlastia: '/src/assets/images/service_nano_plastia_1797926628960.jpg',
-    beforeFrizzy: '/src/assets/images/before_frizzy_hair_1797926629316.jpg',
-    hydraFacial: '/src/assets/images/service_hydra_facial_1797926630378.jpg',
-    bridalMakeup: '/src/assets/images/service_bridal_makeup_1797926631154.jpg',
-    mensGrooming: '/src/assets/images/mens_grooming_editorial_1797926630975.jpg',
-    nailsEditorial: '/src/assets/images/category_nails_editorial_1797932850508.jpg',
+  images: {
+    LOGO: '/images/tps-logo.png',
+    SALON_OUTSIDE: '/images/tps-salon-outside.jpg',
+    RECEPTION: '/images/tps-reception.jpg',
+    INTERIOR_1: '/images/tps-interior.jpg',
+    INTERIOR_2: '/images/tps-interior-2.jpg',
+    WASH_STATION: '/images/tps-wash-station.jpg',
+    NAILS_PEDICURE: '/images/tps-nails.jpg',
+    FACIAL_1: '/images/tps-facial.jpg',
+    FACIAL_2: '/images/tps-facial-2.jpg',
+    FACIAL_3: '/images/tps-facial-3.jpg',
+    PRODUCTS_SWATCH: '/images/tps-products.jpg',
+    PRODUCTS_SHELF: '/images/tps-products-2.jpg',
+    TEAM_OPENING: '/images/tps-grand-opening-owner.jpg',
+    TEAM_GROUP: '/images/tps-grand-opening-owner-2.jpg',
   },
-  // Home circular category thumbnails (swap in @tps.bongaigaon URLs here anytime)
+  videos: {
+    HERO_1: '/images/tps-hero-1.mp4',
+    HERO_2: '/images/tps-hero-2.mp4',
+    BALAYAGE: '/images/tps-balayage.mp4',
+    HAIR_CUT: '/images/tps-hair-cut.mp4',
+    HAIR_SPA: '/images/tps-hair-spa.mp4',
+    KERATIN: '/images/tps-keratin.mp4',
+    NO_BLEACH: '/images/tps-no-bleach.mp4',
+  },
   categoryTiles: {
-    hair: '/src/assets/images/hero_hair_reel_1797926628884.jpg',
-    keratin: '/src/assets/images/service_nano_plastia_1797926628960.jpg',
-    skin: '/src/assets/images/service_hydra_facial_1797926630378.jpg',
-    nails: '/src/assets/images/category_nails_editorial_1797932850508.jpg',
-    bridal: '/src/assets/images/service_bridal_makeup_1797926631154.jpg',
-    men: '/src/assets/images/mens_grooming_editorial_1797926630975.jpg',
+    hair: '/images/tps-interior.jpg',
+    keratin: '/images/tps-products.jpg',
+    skin: '/images/tps-facial-2.jpg',
+    nails: '/images/tps-nails.jpg',
+    bridal: '/images/tps-reception.jpg',
+    men: '/images/tps-interior-2.jpg',
   },
-  // Secondary editorial media from Stitch export (automatically falls back to local)
-  heroVideoUrl: '' as string, // Optional .mp4 URL for hero reel auto-play
-  stitchKeratinSpa:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDa9xbzbWjcM1-ts7q06PcEULw14LyIlrj_6NroZx_dZvXMsBzfOy7Y3YUhB0fPNBcdg1QkmeSrf22VXqq6xKVqx9UdZqs6NgSXt9pjUHt2DWNmiyzsmzGLHRMA1IcwJrIlorqKI3fFzI7BXU_5Q88kmafSaaq_kTT6i26t9_genEe1ZhKvS0kF23BSOxJRGZ1WPbs61CqQ5KJ_6oqCDC843KoxWJG-F1CS73YPCndchsH9YrlhFFqBuabBnka0',
-  stitchBalayage:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBqqLgNwHXclA7Kd5M4L0NORAfD5RgyaiMauBpzL36Ypkq64vFN4bwu6EYV0qnjAlAjiJXgjt0kZrU7HIwtjeJfAc3kKuIJ-TpXknWyNgRveAC9_e3ViDo7YvOOrfVk0NzW1MLlovSqQ0Zu_rOxCvXi9FcMDR3x4cpPgiTkSOBUDIL5_KLVAXmNgBpEMedtnMpIUnHq7L_wKWs0wTz1Tyxh2WNI3qG-L8Uobcgj_fwHdygZgLcPxVk',
-  stitchStraightening:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDx-BO2tmNCc6zNo-efVcwVrEOXPIqY4uiDW0KqrSKaU2xwgjkt5TBXFiMwcG4MvbekVozCWj0ngATZz-AR8AUyvSZBTWI1YfdAMfTV9dim1rcgHHl7KEV6MUfGen0NbI4RfgSyT0emqhSPZrx-zFwft7NXlrTjtR6S3fkgFIs7-kRxvQRmHRqzlefiJ9gXSNqZQj1QdGTbKiFD-42JVvxevglnfabMH8kPM7Zg0EooKkUvDicfxBmnE2riQmIvwQo',
-  stitchBridalReel:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDkQF1PP37ANgFaPul_xSpkzKC6LK2xH7g_JbTOt0Mrc3p0EBo0v6W-bl4GjKxxXoZvmmzcs8mVy60AbLqcCKaTzZPEQ0jIGSKi96z_qh2l4-ad1lu8XSgoWf_Tw73rGmlSU8Cvl-gMDnrq57uoi3zcW0B7m767aixkZ3IaSUdNdLO2dutsHHXai3F0wUae-tKFV8NuFcWhw30zbE2GNq4XNPEp2SUAHlncdSbK5uqkAUU6cmYhGzdg3NXX',
-  stitchHydraReel:
-    'https://lh3.googleusercontent.com/aida/ALJJyrByQS_JBTXINGlHjGUi5tiJLYuYKQUKj57M_4Gfxwp9cHhpCb2s_ka0Xg5m-gsCJhqrv7h3wv9uDFvz3FfAq0aNOyABFjW6VndnqzVo9Uu8ZAbRLoXD0vg0An0fI5tO1LLnB1ixyRYnzEqlV0cdrD7yvAuuZe9gCsbMW0HT3dVmYxisuUfNKbUJ-K5oSZC-4E-xOdm6k8Nm0q-C3s4rUeYASCBmTbzYDsPsy9I7umP6P9xE_3q96escGDa9UQ',
-  stitchNanoReel:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB-K3D_a4AhYF5lmcQ-czplr_jMPZrkRQ8_a8GUJKO3hzqkV74bIn-YsBS8VVuY9nw0ME9VG6VHmjNjaJ_eR93MMGlpegmRypz6pgcFMaKp_KX6LFMCfCd6Zr0lU3WLNeXPlRHWStCrqOgnNAjRM3Eiie83jYuUEZA9KG7BNXPXGLgc3TzikQ1onXsUR1hm_6Jyhh9mMjJMhDPjipPsxj3J6dr5apq6dcxA06Lann1-APmtpnMyfmvurz2C',
-};
+} as const;
 
 export const PROMO_CODE = 'TPS20';
 
@@ -222,8 +231,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     subline: 'Seasonal Hair, Skin & Bridal Offer',
     ctaLabel: 'Claim Offer →',
     ctaAction: 'offers',
-    image: BRAND_MEDIA.local.heroHair,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
+    videoUrl: BRAND_MEDIA.videos.HERO_1,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_1,
     reelId: 'reel-nano-plastia',
   },
   {
@@ -233,20 +242,77 @@ export const HERO_SLIDES: HeroSlide[] = [
     subline: 'Formaldehyde-Free Nano Plastia',
     ctaLabel: 'Explore Hair Care →',
     ctaAction: 'services-hair',
-    image: BRAND_MEDIA.local.nanoPlastia,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
-    reelId: 'reel-keratin-shine',
+    videoUrl: BRAND_MEDIA.videos.HERO_2,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_2,
+    reelId: 'reel-nano-plastia',
   },
   {
-    id: 'slide-bridal',
-    kicker: 'Bridal Studio',
-    headline: 'Bridal Glow 2026',
-    subline: 'Soft Glam & Assamese Bridal Prep',
-    ctaLabel: 'View Bridal Menu →',
-    ctaAction: 'services-bridal',
-    image: BRAND_MEDIA.local.bridalMakeup,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
-    reelId: 'reel-bridal-glow',
+    id: 'slide-balayage',
+    kicker: "L'Oréal Color Bar",
+    headline: "L'Oréal Balayage & Color",
+    subline: 'Dimensional Gloss & Ammonia-Free Care',
+    ctaLabel: 'Explore Hair Color →',
+    ctaAction: 'services-color',
+    videoUrl: BRAND_MEDIA.videos.BALAYAGE,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SWATCH,
+    reelId: 'reel-balayage',
+  },
+];
+
+export const STUDIO_GALLERY_PHOTOS: StudioGalleryPhoto[] = [
+  {
+    id: 'gal-styling-floor',
+    image: BRAND_MEDIA.images.INTERIOR_1,
+    caption: 'Styling Floor',
+    subtitle: 'Spacious unisex studio floor',
+  },
+  {
+    id: 'gal-gold-mirrors',
+    image: BRAND_MEDIA.images.INTERIOR_2,
+    caption: 'Gold-Mirror Stations',
+    subtitle: 'Signature lighting & comfort chairs',
+  },
+  {
+    id: 'gal-reception',
+    image: BRAND_MEDIA.images.RECEPTION,
+    caption: 'Reception Lounge',
+    subtitle: 'Warm welcome & consultation desk',
+  },
+  {
+    id: 'gal-wash-lounge',
+    image: BRAND_MEDIA.images.WASH_STATION,
+    caption: 'Wash Lounge',
+    subtitle: "Relaxing L'Oréal hair spa basins",
+  },
+  {
+    id: 'gal-pedicure',
+    image: BRAND_MEDIA.images.NAILS_PEDICURE,
+    caption: 'Pedicure Throne',
+    subtitle: 'Luxury nail & foot spa zone',
+  },
+  {
+    id: 'gal-facial-1',
+    image: BRAND_MEDIA.images.FACIAL_1,
+    caption: 'Facial Suite',
+    subtitle: 'Private serene skincare room',
+  },
+  {
+    id: 'gal-facial-3',
+    image: BRAND_MEDIA.images.FACIAL_3,
+    caption: 'Skin Therapy Room',
+    subtitle: 'Hydra & glow facial treatments',
+  },
+  {
+    id: 'gal-color-bar',
+    image: BRAND_MEDIA.images.PRODUCTS_SHELF,
+    caption: "L'Oréal Color Bar",
+    subtitle: 'Authentic Professionnel formulations',
+  },
+  {
+    id: 'gal-outside',
+    image: BRAND_MEDIA.images.SALON_OUTSIDE,
+    caption: 'Studio Exterior',
+    subtitle: 'Chapaguri Rd · Opp. Smart Bazaar',
   },
 ];
 
@@ -262,8 +328,9 @@ export const SERVICES: ServiceItem[] = [
     tag: '20% OFF',
     benefit: 'Precision cuts & blowout',
     popularity: 92,
-    image: BRAND_MEDIA.local.heroHair,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
+    image: BRAND_MEDIA.images.INTERIOR_1,
+    videoPreview: BRAND_MEDIA.videos.HAIR_CUT,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_1,
   },
   {
     id: 'hair-spa-ritual',
@@ -275,8 +342,9 @@ export const SERVICES: ServiceItem[] = [
     tag: '20% OFF',
     benefit: 'Deep L’Oréal nourishment',
     popularity: 90,
-    image: BRAND_MEDIA.stitchKeratinSpa,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
+    image: BRAND_MEDIA.images.WASH_STATION,
+    videoPreview: BRAND_MEDIA.videos.HAIR_SPA,
+    fallbackImage: BRAND_MEDIA.images.WASH_STATION,
   },
   {
     id: 'global-hair-color',
@@ -288,8 +356,9 @@ export const SERVICES: ServiceItem[] = [
     tag: '20% OFF',
     benefit: 'Rich ammonia-free gloss',
     popularity: 88,
-    image: BRAND_MEDIA.stitchBalayage,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
+    image: BRAND_MEDIA.images.PRODUCTS_SWATCH,
+    videoPreview: BRAND_MEDIA.videos.BALAYAGE,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SWATCH,
   },
   {
     id: 'smoothening',
@@ -301,8 +370,9 @@ export const SERVICES: ServiceItem[] = [
     tag: 'Popular',
     benefit: 'Silky sleek finish',
     popularity: 96,
-    image: BRAND_MEDIA.local.nanoPlastia,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
+    image: BRAND_MEDIA.images.INTERIOR_2,
+    videoPreview: BRAND_MEDIA.videos.HERO_2,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_2,
   },
   {
     id: 'keratin-treatment',
@@ -315,8 +385,8 @@ export const SERVICES: ServiceItem[] = [
     benefit: 'Frizz control & shine',
     popularity: 95,
     signature: true,
-    image: BRAND_MEDIA.stitchKeratinSpa,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
+    image: BRAND_MEDIA.images.WASH_STATION,
+    fallbackImage: BRAND_MEDIA.images.WASH_STATION,
   },
   {
     id: 'kera-smoothening',
@@ -328,8 +398,9 @@ export const SERVICES: ServiceItem[] = [
     tag: '20% OFF',
     benefit: 'Smooth + repair blend',
     popularity: 85,
-    image: BRAND_MEDIA.stitchStraightening,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
+    image: BRAND_MEDIA.images.PRODUCTS_SHELF,
+    videoPreview: BRAND_MEDIA.videos.KERATIN,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SHELF,
   },
   {
     id: 'hair-botox',
@@ -341,8 +412,9 @@ export const SERVICES: ServiceItem[] = [
     tag: 'New',
     benefit: 'Intense damage repair',
     popularity: 87,
-    image: BRAND_MEDIA.local.heroHair,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
+    image: BRAND_MEDIA.images.PRODUCTS_SWATCH,
+    videoPreview: BRAND_MEDIA.videos.NO_BLEACH,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SWATCH,
   },
   {
     id: 'nano-plastia',
@@ -355,8 +427,9 @@ export const SERVICES: ServiceItem[] = [
     benefit: 'Formaldehyde-free mirror shine',
     popularity: 99,
     signature: true,
-    image: BRAND_MEDIA.local.nanoPlastia,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
+    image: BRAND_MEDIA.images.INTERIOR_1,
+    videoPreview: BRAND_MEDIA.videos.HERO_2,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_1,
   },
   // Skin & Facials (2 real services)
   {
@@ -369,8 +442,8 @@ export const SERVICES: ServiceItem[] = [
     tag: '20% OFF',
     benefit: 'Targeted glow & de-tan',
     popularity: 86,
-    image: BRAND_MEDIA.local.hydraFacial,
-    fallbackImage: BRAND_MEDIA.local.hydraFacial,
+    image: BRAND_MEDIA.images.FACIAL_1,
+    fallbackImage: BRAND_MEDIA.images.FACIAL_1,
   },
   {
     id: 'hydra-facial',
@@ -383,8 +456,8 @@ export const SERVICES: ServiceItem[] = [
     benefit: 'Deep cleanse & glass skin',
     popularity: 97,
     signature: true,
-    image: BRAND_MEDIA.local.hydraFacial,
-    fallbackImage: BRAND_MEDIA.local.hydraFacial,
+    image: BRAND_MEDIA.images.FACIAL_2,
+    fallbackImage: BRAND_MEDIA.images.FACIAL_2,
   },
   // Nails & Bridal (4 real services)
   {
@@ -397,8 +470,8 @@ export const SERVICES: ServiceItem[] = [
     tag: 'Popular',
     benefit: 'Sculpted gel & art finish',
     popularity: 89,
-    image: BRAND_MEDIA.local.nailsEditorial,
-    fallbackImage: BRAND_MEDIA.local.nailsEditorial,
+    image: BRAND_MEDIA.images.NAILS_PEDICURE,
+    fallbackImage: BRAND_MEDIA.images.NAILS_PEDICURE,
   },
   {
     id: 'bridal-makeup',
@@ -411,8 +484,8 @@ export const SERVICES: ServiceItem[] = [
     benefit: 'HD soft glam & draping',
     popularity: 98,
     signature: true,
-    image: BRAND_MEDIA.local.bridalMakeup,
-    fallbackImage: BRAND_MEDIA.local.bridalMakeup,
+    image: BRAND_MEDIA.images.RECEPTION,
+    fallbackImage: BRAND_MEDIA.images.RECEPTION,
   },
   {
     id: 'artistic-tattoos',
@@ -424,8 +497,8 @@ export const SERVICES: ServiceItem[] = [
     tag: 'New',
     benefit: 'Fine-line hygienic studio ink',
     popularity: 79,
-    image: BRAND_MEDIA.local.mensGrooming,
-    fallbackImage: BRAND_MEDIA.local.mensGrooming,
+    image: BRAND_MEDIA.images.INTERIOR_2,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_2,
   },
   {
     id: 'hair-removal',
@@ -437,98 +510,76 @@ export const SERVICES: ServiceItem[] = [
     tag: '20% OFF',
     benefit: 'Rica & soothing after-care',
     popularity: 82,
-    image: BRAND_MEDIA.local.hydraFacial,
-    fallbackImage: BRAND_MEDIA.local.hydraFacial,
+    image: BRAND_MEDIA.images.FACIAL_3,
+    fallbackImage: BRAND_MEDIA.images.FACIAL_3,
   },
 ];
 
 export const INSTAGRAM_REELS: ReelItem[] = [
   {
     id: 'reel-nano-plastia',
-    title: 'Nano Plastia Gloss',
+    title: 'Nano Plastia Shine',
     categoryLabel: 'Hair',
     category: 'hair',
-    image: BRAND_MEDIA.stitchNanoReel,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
-    caption: 'Organic amino-acid Nano Plastia delivering formaldehyde-free mirror shine.',
+    videoUrl: BRAND_MEDIA.videos.HERO_2,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_1,
+    caption: 'Formaldehyde-free Nano Plastia delivering mirror-shine silky finish at TPS Bongaigaon.',
     serviceId: 'nano-plastia',
     likesLabel: '1.4k',
   },
   {
-    id: 'reel-bridal-glow',
-    title: 'Bridal Glow Look',
-    categoryLabel: 'Makeup',
-    category: 'bridal',
-    image: BRAND_MEDIA.local.bridalMakeup,
-    fallbackImage: BRAND_MEDIA.local.bridalMakeup,
-    caption: 'Luminous soft-glam Assamese bridal finish with long-wear HD complexion prep.',
-    serviceId: 'bridal-makeup',
-    likesLabel: '2.1k',
-  },
-  {
-    id: 'reel-hydra-facial',
-    title: 'Glass Skin Facial',
-    categoryLabel: 'Skin',
-    category: 'skin',
-    image: BRAND_MEDIA.local.hydraFacial,
-    fallbackImage: BRAND_MEDIA.local.hydraFacial,
-    caption: 'Multi-step vortex hydration leaving skin calm, dewy, and camera-ready.',
-    serviceId: 'hydra-facial',
-    likesLabel: '980',
-  },
-  {
     id: 'reel-balayage',
-    title: 'Balayage Refresh',
-    categoryLabel: 'Hair',
+    title: 'Balayage Color Gloss',
+    categoryLabel: 'Color',
     category: 'hair',
-    image: BRAND_MEDIA.stitchBalayage,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
-    caption: 'Warm dimensional caramel ribbons blended with ammonia-free L’Oréal gloss.',
+    videoUrl: BRAND_MEDIA.videos.BALAYAGE,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SWATCH,
+    caption: "Warm dimensional L'Oréal Professionnel balayage crafted at our color bar.",
     serviceId: 'global-hair-color',
     likesLabel: '1.2k',
   },
   {
-    id: 'reel-keratin-shine',
-    title: 'Keratin Smooth',
-    categoryLabel: 'Hair',
+    id: 'reel-hair-cut',
+    title: 'Layered Haircut',
+    categoryLabel: 'Cut',
     category: 'hair',
-    image: BRAND_MEDIA.stitchKeratinSpa,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
-    caption: 'Humidity-proof keratin protein restoration for silky movement every day.',
-    serviceId: 'keratin-treatment',
-    likesLabel: '870',
-  },
-  {
-    id: 'reel-mens-fade',
-    title: 'Precision Taper',
-    categoryLabel: 'Grooming',
-    category: 'hair',
-    image: BRAND_MEDIA.local.mensGrooming,
-    fallbackImage: BRAND_MEDIA.local.mensGrooming,
-    caption: 'Clean fade, hot towel beard sculpting, and nourishing scalp finish.',
+    videoUrl: BRAND_MEDIA.videos.HAIR_CUT,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_2,
+    caption: 'Precision layered cut & voluminous blowout shaped for natural movement.',
     serviceId: 'haircuts-styling',
-    likesLabel: '760',
+    likesLabel: '980',
   },
   {
-    id: 'reel-hair-botox',
-    title: 'Hair Botox Revival',
-    categoryLabel: 'Hair',
+    id: 'reel-no-bleach',
+    title: 'No-Bleach Color',
+    categoryLabel: 'Color',
     category: 'hair',
-    image: BRAND_MEDIA.local.heroHair,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
-    caption: 'Intense fiber repair turning dry, brittle lengths into soft velvet strands.',
-    serviceId: 'hair-botox',
+    videoUrl: BRAND_MEDIA.videos.NO_BLEACH,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SHELF,
+    caption: 'Rich damage-free tone transformation with zero harsh bleach lift.',
+    serviceId: 'global-hair-color',
     likesLabel: '1.1k',
   },
   {
-    id: 'reel-straightening',
-    title: 'Sleek Smoothening',
-    categoryLabel: 'Hair',
+    id: 'reel-hair-spa',
+    title: 'Hair Spa Ritual',
+    categoryLabel: 'Spa',
     category: 'hair',
-    image: BRAND_MEDIA.stitchStraightening,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
-    caption: 'Signature glossy finish tailored to protect natural volume and health.',
-    serviceId: 'smoothening',
+    videoUrl: BRAND_MEDIA.videos.HAIR_SPA,
+    fallbackImage: BRAND_MEDIA.images.WASH_STATION,
+    caption: "Deep nourishing steam therapy & massage inside TPS's relaxing wash lounge.",
+    serviceId: 'hair-spa-ritual',
+    likesLabel: '870',
+  },
+  {
+    id: 'reel-keratin-foil',
+    title: 'Keratin Foil Prep',
+    categoryLabel: 'Keratin',
+    category: 'hair',
+    videoUrl: BRAND_MEDIA.videos.KERATIN,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SWATCH,
+    caption: 'Step-by-step keratin sectioning for smooth, humidity-proof hair in Assam.',
+    serviceId: 'keratin-treatment',
     likesLabel: '1.5k',
   },
 ];
@@ -536,38 +587,38 @@ export const INSTAGRAM_REELS: ReelItem[] = [
 export const HIGHLIGHT_STORIES: HighlightStory[] = [
   {
     id: 'hl-color',
-    label: 'Hair Color',
-    image: BRAND_MEDIA.stitchBalayage,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
+    label: 'Color Bar',
+    image: BRAND_MEDIA.images.PRODUCTS_SWATCH,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SHELF,
     reelId: 'reel-balayage',
   },
   {
     id: 'hl-keratin',
     label: 'Keratin',
-    image: BRAND_MEDIA.local.nanoPlastia,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
-    reelId: 'reel-nano-plastia',
+    image: BRAND_MEDIA.images.WASH_STATION,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_1,
+    reelId: 'reel-keratin-foil',
   },
   {
     id: 'hl-spa',
     label: 'Hair Spa',
-    image: BRAND_MEDIA.stitchKeratinSpa,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
-    reelId: 'reel-keratin-shine',
+    image: BRAND_MEDIA.images.INTERIOR_1,
+    fallbackImage: BRAND_MEDIA.images.WASH_STATION,
+    reelId: 'reel-hair-spa',
   },
   {
-    id: 'hl-mens',
-    label: "Men's Care",
-    image: BRAND_MEDIA.local.mensGrooming,
-    fallbackImage: BRAND_MEDIA.local.mensGrooming,
-    reelId: 'reel-mens-fade',
+    id: 'hl-nails',
+    label: 'Nails',
+    image: BRAND_MEDIA.images.NAILS_PEDICURE,
+    fallbackImage: BRAND_MEDIA.images.RECEPTION,
+    reelId: 'reel-no-bleach',
   },
   {
-    id: 'hl-love',
-    label: 'Client Love',
-    image: BRAND_MEDIA.local.bridalMakeup,
-    fallbackImage: BRAND_MEDIA.local.bridalMakeup,
-    reelId: 'reel-bridal-glow',
+    id: 'hl-studio',
+    label: 'Our Studio',
+    image: BRAND_MEDIA.images.SALON_OUTSIDE,
+    fallbackImage: BRAND_MEDIA.images.RECEPTION,
+    reelId: 'reel-hair-cut',
   },
 ];
 
@@ -579,8 +630,8 @@ export const CURATED_COMBOS: ComboOffer[] = [
     durationLabel: '~4h 15m',
     badge: 'Flat 20% OFF',
     serviceIds: ['keratin-treatment', 'hair-spa-ritual', 'haircuts-styling'],
-    image: BRAND_MEDIA.local.nanoPlastia,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
+    image: BRAND_MEDIA.images.PRODUCTS_SHELF,
+    fallbackImage: BRAND_MEDIA.images.WASH_STATION,
   },
   {
     id: 'combo-glass-skin',
@@ -589,67 +640,137 @@ export const CURATED_COMBOS: ComboOffer[] = [
     durationLabel: '~2h 15m',
     badge: 'Best Seller',
     serviceIds: ['hydra-facial', 'hair-spa-ritual'],
-    image: BRAND_MEDIA.local.hydraFacial,
-    fallbackImage: BRAND_MEDIA.local.hydraFacial,
+    image: BRAND_MEDIA.images.FACIAL_3,
+    fallbackImage: BRAND_MEDIA.images.FACIAL_2,
   },
 ];
 
 export const LOOKBOOK_ITEMS: LookbookItem[] = [
   {
-    id: 'look-nano',
-    title: 'Mirror-Shine Nano Plastia',
+    id: 'look-nano-video',
+    title: 'Nano Plastia Gloss',
     category: 'hair',
     categoryLabel: 'Hair Care',
-    image: BRAND_MEDIA.local.nanoPlastia,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
+    videoUrl: BRAND_MEDIA.videos.HERO_2,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_1,
     serviceId: 'nano-plastia',
+    reelId: 'reel-nano-plastia',
     tall: true,
   },
   {
-    id: 'look-hydra',
-    title: 'Dewy Hydra Glow',
-    category: 'skin',
-    categoryLabel: 'Skin & Facials',
-    image: BRAND_MEDIA.local.hydraFacial,
-    fallbackImage: BRAND_MEDIA.local.hydraFacial,
-    serviceId: 'hydra-facial',
-  },
-  {
-    id: 'look-bridal',
-    title: 'Ivory Silk Bridal Glam',
-    category: 'bridal',
-    categoryLabel: 'Nails & Bridal',
-    image: BRAND_MEDIA.local.bridalMakeup,
-    fallbackImage: BRAND_MEDIA.local.bridalMakeup,
-    serviceId: 'bridal-makeup',
-    tall: true,
-  },
-  {
-    id: 'look-mens',
-    title: 'Executive Fade & Beard',
+    id: 'look-products-swatch',
+    title: "L'Oréal Color Swatches",
     category: 'hair',
     categoryLabel: 'Hair Care',
-    image: BRAND_MEDIA.local.mensGrooming,
-    fallbackImage: BRAND_MEDIA.local.mensGrooming,
-    serviceId: 'haircuts-styling',
-  },
-  {
-    id: 'look-gloss',
-    title: 'Caramel Gloss Blowout',
-    category: 'hair',
-    categoryLabel: 'Hair Care',
-    image: BRAND_MEDIA.local.heroHair,
-    fallbackImage: BRAND_MEDIA.local.heroHair,
+    image: BRAND_MEDIA.images.PRODUCTS_SWATCH,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SHELF,
     serviceId: 'global-hair-color',
   },
   {
-    id: 'look-soft-straight',
-    title: 'Sleek Texture Repair',
+    id: 'look-balayage-video',
+    title: 'Balayage Refresh',
     category: 'hair',
     categoryLabel: 'Hair Care',
-    image: BRAND_MEDIA.stitchStraightening,
-    fallbackImage: BRAND_MEDIA.local.nanoPlastia,
+    videoUrl: BRAND_MEDIA.videos.BALAYAGE,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SWATCH,
+    serviceId: 'global-hair-color',
+    reelId: 'reel-balayage',
+    tall: true,
+  },
+  {
+    id: 'look-facial-3',
+    title: 'Skin Therapy Suite',
+    category: 'skin',
+    categoryLabel: 'Skin & Facials',
+    image: BRAND_MEDIA.images.FACIAL_3,
+    fallbackImage: BRAND_MEDIA.images.FACIAL_1,
+    serviceId: 'hydra-facial',
+  },
+  {
+    id: 'look-hair-cut-video',
+    title: 'Layered Haircut Flow',
+    category: 'hair',
+    categoryLabel: 'Hair Care',
+    videoUrl: BRAND_MEDIA.videos.HAIR_CUT,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_2,
+    serviceId: 'haircuts-styling',
+    reelId: 'reel-hair-cut',
+  },
+  {
+    id: 'look-nails',
+    title: 'Pedicure & Nail Studio',
+    category: 'bridal',
+    categoryLabel: 'Nails & Bridal',
+    image: BRAND_MEDIA.images.NAILS_PEDICURE,
+    fallbackImage: BRAND_MEDIA.images.RECEPTION,
+    serviceId: 'nail-extensions',
+    tall: true,
+  },
+  {
+    id: 'look-no-bleach-video',
+    title: 'No-Bleach Dimension',
+    category: 'hair',
+    categoryLabel: 'Hair Care',
+    videoUrl: BRAND_MEDIA.videos.NO_BLEACH,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SHELF,
+    serviceId: 'global-hair-color',
+    reelId: 'reel-no-bleach',
+  },
+  {
+    id: 'look-wash-lounge',
+    title: 'Wash Lounge Ritual',
+    category: 'hair',
+    categoryLabel: 'Hair Care',
+    image: BRAND_MEDIA.images.WASH_STATION,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_1,
+    serviceId: 'hair-spa-ritual',
+    reelId: 'reel-hair-spa',
+  },
+  {
+    id: 'look-color-shelf',
+    title: "L'Oréal Color Bar",
+    category: 'hair',
+    categoryLabel: 'Hair Care',
+    image: BRAND_MEDIA.images.PRODUCTS_SHELF,
+    fallbackImage: BRAND_MEDIA.images.PRODUCTS_SWATCH,
+    serviceId: 'keratin-treatment',
+  },
+  {
+    id: 'look-reception',
+    title: 'Bridal Reception Lounge',
+    category: 'bridal',
+    categoryLabel: 'Nails & Bridal',
+    image: BRAND_MEDIA.images.RECEPTION,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_1,
+    serviceId: 'bridal-makeup',
+  },
+  {
+    id: 'look-keratin-video',
+    title: 'Keratin Foil Prep',
+    category: 'hair',
+    categoryLabel: 'Hair Care',
+    videoUrl: BRAND_MEDIA.videos.KERATIN,
+    fallbackImage: BRAND_MEDIA.images.WASH_STATION,
+    serviceId: 'keratin-treatment',
+    reelId: 'reel-keratin-foil',
+  },
+  {
+    id: 'look-interior',
+    title: 'TPS Styling Floor',
+    category: 'hair',
+    categoryLabel: 'Hair Care',
+    image: BRAND_MEDIA.images.INTERIOR_1,
+    fallbackImage: BRAND_MEDIA.images.INTERIOR_2,
     serviceId: 'smoothening',
+  },
+  {
+    id: 'look-outside',
+    title: 'Bongaigaon Flagship',
+    category: 'skin',
+    categoryLabel: 'Skin & Facials',
+    image: BRAND_MEDIA.images.SALON_OUTSIDE,
+    fallbackImage: BRAND_MEDIA.images.RECEPTION,
+    serviceId: 'advance-facial',
   },
 ];
 

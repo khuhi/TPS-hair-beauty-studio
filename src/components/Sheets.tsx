@@ -23,6 +23,8 @@ import {
   Navigation,
   ArrowRight,
   Trash2,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import {
   BOOKING_LINES,
@@ -879,6 +881,14 @@ export function ReelPreviewSheet({
   onClose,
   onToast,
 }: ReelPreviewSheetProps) {
+  const [isMuted, setIsMuted] = useState(true);
+  const [videoError, setVideoError] = useState(false);
+
+  useEffect(() => {
+    setVideoError(false);
+    setIsMuted(true);
+  }, [reel.id]);
+
   const handleShare = async () => {
     try {
       if (navigator.share) {
@@ -919,25 +929,43 @@ export function ReelPreviewSheet({
 
       <div className="overflow-y-auto px-5 pb-5 safe-bottom flex flex-col gap-3">
         <div className="relative w-full aspect-[4/5] rounded-[20px] overflow-hidden bg-royal-midnight border border-luxury-gold/35">
-          {reel.videoUrl ? (
+          {reel.videoUrl && !videoError ? (
             <video
               src={reel.videoUrl}
-              poster={reel.image}
+              controls
               autoPlay
               loop
-              muted
+              muted={isMuted}
               playsInline
+              preload="metadata"
+              onError={() => setVideoError(true)}
               className="w-full h-full object-cover"
             />
           ) : (
             <SafeImage
-              src={reel.image}
-              fallbackSrc={reel.fallbackImage}
+              src={reel.fallbackImage}
               alt={reel.title}
               className="w-full h-full object-cover object-center"
             />
           )}
-          <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-royal-midnight/95 via-royal-midnight/50 to-transparent">
+
+          {reel.videoUrl && !videoError && (
+            <button
+              type="button"
+              onClick={() => setIsMuted((prev) => !prev)}
+              aria-label={isMuted ? 'Unmute reel video' : 'Mute reel video'}
+              aria-pressed={!isMuted}
+              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-royal-midnight/75 backdrop-blur-md border border-luxury-gold/45 text-editorial-ivory flex items-center justify-center active:scale-95 transition-transform"
+            >
+              {isMuted ? (
+                <VolumeX className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Volume2 className="w-4 h-4 text-luxury-gold" aria-hidden="true" />
+              )}
+            </button>
+          )}
+
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 pb-12 bg-gradient-to-t from-royal-midnight/95 via-royal-midnight/45 to-transparent">
             <p className="text-[12.5px] text-editorial-ivory leading-relaxed">
               {reel.caption}
             </p>
